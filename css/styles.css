@@ -1,0 +1,142 @@
+/* MEDNEXCON — Luxury Editorial Design System */
+
+:root {
+  --mednex-obsidian: #090b10;
+  --mednex-obsidian-elevated: #11141c;
+  --mednex-ivory: #f7f4ed;
+  --mednex-ivory-card: #ffffff;
+  --mednex-gold: #c6a35d;
+  --mednex-gold-bright: #e7c178;
+  --mednex-border: rgba(198, 163, 93, 0.24);
+  --mednex-font-serif: "Cormorant Garamond", Georgia, serif;
+  --mednex-font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mednex-font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--mednex-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--mednex-font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Luxury typographic refinement */
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--mednex-font-serif);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.font-mono {
+  font-family: var(--mednex-font-mono);
+}
+
+/* Editorial Hero Ambient Glow */
+.mednex-hero-glow {
+  background-image:
+    radial-gradient(ellipse 75% 60% at 85% 15%, rgba(198, 163, 93, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 90%, rgba(231, 193, 120, 0.05), transparent 60%);
+}
+
+/* Architectural Card Elevation */
+.mednex-card-luxury {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.mednex-card-luxury:hover {
+  transform: translateY(-2px);
+  border-color: rgba(198, 163, 93, 0.65);
+  box-shadow: 0 18px 40px -18px rgba(11, 13, 18, 0.22);
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus visibility for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #e7c178;
+  outline-offset: 2px;
+}
+
+/* Editorial background image presentation & graceful fallback */
+.mednex-media-frame {
+  background-color: #141720;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.mednex-media-frame-light {
+  background-color: #e6dfd2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Modal & Drawer animations */
+@keyframes mednexFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mednexSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mednex-modal-backdrop {
+  animation: mednexFadeIn 0.18s ease-out forwards;
+}
+
+.mednex-modal-panel {
+  animation: mednexSlideUp 0.22s ease-out forwards;
+}
+
+.mednex-radio-card {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Print optimization for receipts and confirmations */
+@media print {
+  header,
+  footer,
+  #mednex-chat-widget,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

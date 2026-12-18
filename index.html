@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="MEDNEXCON convenes global scientific, medical, engineering, and technology symposia with peer-reviewed abstract proceedings and CPD accreditation."/>
+  <title>MEDNEXCON — Global Scientific &amp; Medical Symposia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C6A35D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E7C178' font-family='Georgia,serif' font-size='36' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#d1c5b4",
+            "on-tertiary-fixed-variant": "#474744",
+            "on-secondary": "#2e3036",
+            "on-primary-fixed-variant": "#5c4303",
+            "surface-container-high": "#282a2b",
+            "surface-container": "#1e2020",
+            "surface-container-lowest": "#0c0f0f",
+            "on-primary-container": "#503900",
+            "background": "#090b10",
+            "tertiary-fixed-dim": "#c8c6c2",
+            "error-container": "#93000a",
+            "secondary-container": "#45474d",
+            "on-error-container": "#ffdad6",
+            "outline-variant": "#4d4639",
+            "inverse-on-surface": "#2f3131",
+            "on-secondary-container": "#b4b5bc",
+            "primary-fixed-dim": "#e7c178",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#1a1b21",
+            "tertiary-fixed": "#e4e2dd",
+            "secondary-fixed": "#e2e2e9",
+            "secondary-fixed-dim": "#c6c6cd",
+            "on-tertiary-fixed": "#1b1c19",
+            "inverse-primary": "#765a1b",
+            "primary-fixed": "#ffdea2",
+            "on-background": "#e2e2e2",
+            "surface-container-low": "#1a1c1c",
+            "primary-container": "#c6a35d",
+            "surface-container-highest": "#333535",
+            "primary": "#e7c178",
+            "surface-variant": "#333535",
+            "on-primary-fixed": "#261900",
+            "surface-bright": "#37393a",
+            "on-tertiary-container": "#3d3d3a",
+            "secondary": "#c6c6cd",
+            "error": "#ffb4ab",
+            "on-surface": "#e2e2e2",
+            "surface-dim": "#090b10",
+            "on-secondary-fixed-variant": "#45474d",
+            "on-primary": "#402d00",
+            "outline": "#998f80",
+            "tertiary-container": "#a9a8a4",
+            "surface": "#090b10",
+            "inverse-surface": "#e2e2e2",
+            "on-tertiary": "#30312e",
+            "surface-tint": "#e7c178",
+            "tertiary": "#c8c6c2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "1rem",
+            "space-lg": "3rem",
+            "space-xs": "0.5rem",
+            "margin": "3rem",
+            "space-md": "1.5rem",
+            "space-xl": "6rem",
+            "gutter": "2rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Cormorant Garamond", "Georgia", "serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "headline-lg": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-md": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-xl": ["Cormorant Garamond", "Georgia", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "mono": ["IBM Plex Mono", "monospace"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-xl": ["58px", { "lineHeight": "62px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.14em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.16em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["13.5px", { "lineHeight": "21px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body data-page="home" class="bg-[#090B10] text-on-surface font-body-md antialiased selection:bg-primary selection:text-on-primary">
+
+<!-- 1. Sticky Obsidian Header -->
+<header class="sticky top-0 w-full z-50 bg-[#090B10]/95 backdrop-blur-md border-b border-[rgba(198,163,93,0.24)]">
+  <div class="flex justify-between items-center w-full px-6 lg:px-12 max-w-[1440px] mx-auto h-20">
+    <a class="flex items-center gap-3.5 shrink-0" href="index.html">
+      <div class="w-10 h-10 border border-[#C6A35D] flex items-center justify-center font-headline-md font-semibold text-[#E7C178] text-xl">M</div>
+      <span class="font-headline-md font-semibold text-[#E7C178] text-lg sm:text-xl tracking-[0.14em] whitespace-nowrap">MEDNEXCON</span>
+    </a>
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-label-md text-[11px] uppercase tracking-[0.08em]">
+      <a class="text-[#E7C178] font-bold border-b-2 border-[#C6A35D] pb-1 whitespace-nowrap" href="index.html">Home</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="conferences.html">Conferences</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="ai-summit-2027.html">AI Summit 2027</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="#keynotes">Keynotes</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="#archive">Archive</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-[#C6A35D] text-[#E7C178] font-label-md text-[11px] uppercase tracking-[0.08em] hover:bg-[#C6A35D]/10 transition-all duration-200 whitespace-nowrap" href="abstract-submission.html">Submit Abstract</a>
+      <a class="hidden sm:inline-flex items-center justify-center px-5 py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md text-[11px] uppercase tracking-[0.08em] font-bold hover:bg-[#E7C178] transition-all duration-200 whitespace-nowrap" href="registration-checkout.html">Register</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-10 h-10 border border-[#4d4639] flex items-center justify-center text-[#E7C178]">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#0B0D12] border-t border-[rgba(198,163,93,0.25)] px-6 py-4 space-y-3">
+    <a class="block font-label-md text-[#E7C178] font-bold py-1.5" href="index.html">Home</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="conferences.html">Conferences</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="ai-summit-2027.html">AI Summit 2027</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="#keynotes">Keynotes</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="#archive">Archive</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="#contact">Contact</a>
+    <div class="pt-2 border-t border-[#4d4639] flex gap-3">
+      <a class="flex-1 text-center py-2 border border-[#C6A35D] text-[#E7C178] font-label-md" href="abstract-submission.html">Submit Abstract</a>
+      <a class="flex-1 text-center py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md font-bold" href="registration-checkout.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<main class="w-full">
+  <!-- 2. Asymmetric Split Hero Section -->
+  <section class="w-full bg-[#090B10] mednex-hero-glow border-b border-[rgba(198,163,93,0.24)] relative overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 max-w-[1440px] mx-auto">
+    <!-- Left Column -->
+    <div class="lg:col-span-7 px-6 lg:px-12 py-14 sm:py-16 lg:py-28 flex flex-col justify-center lg:border-r border-[rgba(198,163,93,0.24)]">
+      <div class="font-label-sm text-[#E7C178] uppercase tracking-[0.2em] mb-5 flex items-center gap-3">
+        <span class="w-6 h-px bg-[#C6A35D] inline-block"></span>
+        <span>GLOBAL SCIENTIFIC &amp; MEDICAL FORUMS • ACCREDITED</span>
+      </div>
+      <h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-headline-xl text-[#F7F4ED] mb-6">Advancing Global <span class="italic font-normal text-[#E7C178]">Scientific</span> Discourse.</h1>
+      <p class="font-body-lg text-[#d1c5b4]/90 mb-12 max-w-2xl leading-relaxed">Convening preeminent researchers, clinicians, and industry pioneers across specialized international symposia to foster rigorous academic peer exchange.</p>
+      <!-- Domain Filter Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 w-full">
+        <a class="mednex-card-luxury p-3.5 bg-[#10131B] border border-[#4d4639] rounded-[3px] group" href="conferences.html?domain=Health">
+          <div class="font-mono text-[10px] text-[#C6A35D] mb-1.5">01</div>
+          <div class="font-body-sm font-medium text-[#F7F4ED] group-hover:text-[#E7C178] transition-colors">Health</div>
+        </a>
+        <a class="mednex-card-luxury p-3.5 bg-[#10131B] border border-[#4d4639] rounded-[3px] group" href="conferences.html?domain=Engineering">
+          <div class="font-mono text-[10px] text-[#C6A35D] mb-1.5">02</div>
+          <div class="font-body-sm font-medium text-[#F7F4ED] group-hover:text-[#E7C178] transition-colors">Engineering</div>
+        </a>
+        <a class="mednex-card-luxury p-3.5 bg-[#10131B] border border-[#4d4639] rounded-[3px] group" href="conferences.html?domain=Pharma">
+          <div class="font-mono text-[10px] text-[#C6A35D] mb-1.5">03</div>
+          <div class="font-body-sm font-medium text-[#F7F4ED] group-hover:text-[#E7C178] transition-colors">Pharma</div>
+        </a>
+        <a class="mednex-card-luxury p-3.5 bg-[#10131B] border border-[#4d4639] rounded-[3px] group" href="conferences.html?domain=Environmental">
+          <div class="font-mono text-[10px] text-[#C6A35D] mb-1.5">04</div>
+          <div class="font-body-sm font-medium text-[#F7F4ED] group-hover:text-[#E7C178] transition-colors">Environmental</div>
+        </a>
+        <a class="mednex-card-luxury p-3.5 bg-[#10131B] border border-[#4d4639] rounded-[3px] group col-span-2 sm:col-span-1" href="conferences.html?domain=Technology">
+          <div class="font-mono text-[10px] text-[#C6A35D] mb-1.5">05</div>
+          <div class="font-body-sm font-medium text-[#F7F4ED] group-hover:text-[#E7C178] transition-colors">Technology</div>
+        </a>
+      </div>
+    </div>
+    <!-- Right Column -->
+    <div class="lg:col-span-5 flex flex-col justify-between bg-surface-dim relative min-h-[320px] sm:min-h-[380px] lg:min-h-[450px]">
+      <div class="absolute inset-0 w-full h-full mednex-media-frame bg-cover bg-center" role="img" aria-label="Auditorium keynote session at MEDNEXCON international scientific symposium" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKH0ckVk_-y6CRXRbrP2skU_D5HHEphHxrDNIPv9KYkA2ikx_JxsWNosUMhuU5Axm1fcfnUBUrXGqwWfXt6YT7iCeFKW_Hjf2AbCk14A_pQunhjbnkyl9YIJ43Bv5uhdd2wVJtHPTSv4s4Deop5EqiOftEyMTfSmB1-Be6HNxjmSEsS_94F5wM9g0_UgAmI6SbToh2DM9vMhB9mj_JuSBAhgSdjl0a3LvPwiQctR1V')"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/25 to-transparent opacity-90"></div>
+      <div class="relative z-10 p-6 lg:p-12 mt-auto">
+        <div class="font-label-sm text-primary bg-[#090B10]/85 backdrop-blur px-4 py-2 border border-outline-variant inline-block">100% ONLINE • LIVE GLOBAL STREAMS • 2027 VIRTUAL SYMPOSIA</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. 'What's Upcoming' — Flagship Conference Row -->
+  <section id="events" data-carousel class="w-full bg-[#F7F4ED] text-[#0C0F0F] py-16 sm:py-24 px-6 lg:px-12">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#D1C5B4]">
+        <div>
+          <span class="font-label-sm text-[#8C7A5B] block mb-2">FLAGSHIP CONVENTIONS</span>
+          <h2 class="font-headline-lg text-[#0C0F0F]">What's Upcoming</h2>
+        </div>
+        <div class="flex items-center gap-6 mt-4 md:mt-0">
+          <a class="font-label-sm text-[#0C0F0F] hover:text-[#8C7A5B] transition-colors flex items-center gap-2" href="conferences.html">VIEW ALL VIRTUAL SYMPOSIA <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          <div class="flex gap-2">
+            <button data-carousel-prev type="button" aria-label="Previous conferences" class="w-10 h-10 border border-[#8C7A5B] flex items-center justify-center hover:bg-[#8C7A5B] hover:text-white transition-colors">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            </button>
+            <button data-carousel-next type="button" aria-label="Next conferences" class="w-10 h-10 border border-[#8C7A5B] flex items-center justify-center hover:bg-[#8C7A5B] hover:text-white transition-colors">
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- 4-column flat architectural card row (cycles between 8 flagship symposia) -->
+      <div data-carousel-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between group">
+          <div>
+            <div class="aspect-video w-full mb-6 overflow-hidden mednex-media-frame-light bg-cover bg-center group-hover:scale-[1.02] transition-transform duration-500" role="img" aria-label="Virtual AI and Data Science keynote broadcast" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRu13ap5TfhQftN7q2OZW8oQW-D8RIuXDyFeMKKX2gsapiazAaMtDd8PTpgZMMK6IXVBvUx81RqkYLHnBcjzSKz4w1xM5AKyHUu_GTyyAJSMfbgDDlpgEury5n9r8hAT47oeBcdT2-wbKX5uZly55Zgm0KyqjOEj-wntETIT9MXczJ8PMyfm0GLA5piOOO3JzVs-1mmmnEFxPM1Gjkl4IyKR7WgoN47V2-iHXRdCEI')"></div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">APR 8–10, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">AI &amp; Data Science Summit</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Exploring algorithmic governance, neural diagnostics, and scalable machine intelligence.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="ai-summit-2027.html">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between group">
+          <div>
+            <div class="aspect-video w-full mb-6 overflow-hidden mednex-media-frame-light bg-cover bg-center group-hover:scale-[1.02] transition-transform duration-500" role="img" aria-label="Materials science virtual symposium stream" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzpQ_BUNXxwyDlBk-f8JCpeqjH0IODiTOFBuVE8rr-3z71jTZKj9jgAAmyjp4moROKJGM6wjbs-nYRyhz9dw38XRhAGfE3FRD1xNKbPDq6U325IEGykmQKiSMehIOk6z683eYpwDFeKbxhP1AUM6B0oDjIRS4gOG2qjTKWYDCj0SYXsDn3ywLeugMXqPTVvvmHXQwdup9EaZFDw_yPU2GxAlkdtEsNwG5uMVSaTZ78')"></div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">APR 12–13, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">MatNano Virtual Congress 2027</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Advanced nanomaterials engineering and molecular structural mechanics convention.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=matnano-singapore-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between group">
+          <div>
+            <div class="aspect-video w-full mb-6 overflow-hidden mednex-media-frame-light bg-cover bg-center group-hover:scale-[1.02] transition-transform duration-500" role="img" aria-label="International Cardiology virtual symposium" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFkcx0RpIysJp6a8QjsFhWlwUZmNjtz4DE24p9bD94USCJppc9SHwwLzLV_Bdnk6yBzUpwtPg3gEBZrI7d-bTmqeiVxurSZlJgPq3kSzIhwUfk2KnFNYtVr_bkpiO3e0xIr_PPPuxcW1vPxBSAbXKd9ipQswESoSEOQZ7iVnlG0yVBhy443JaOOlm-ZVq-whu2FuIiAozeyooiO3yVqMt4nvQRDFSnbWc__UEZmZ9w')"></div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">APR 19–20, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">International Cardiology Forum</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Global breakthroughs in cardiovascular surgery, electrophysiology, and patient care.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=cardiology-tokyo-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between group">
+          <div>
+            <div class="aspect-video w-full mb-6 overflow-hidden mednex-media-frame-light bg-cover bg-center group-hover:scale-[1.02] transition-transform duration-500" role="img" aria-label="Global Dentistry virtual symposium" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNMJuydQRtDXEtx2eSORYw5YWr4Bv-hO5JNh6vuJJnPKaA7PLNU28UqeX2ee4fpDp2NjSWIpv63v26bCC6tAlwgfyXq5I3EwDisLuWqeK2kgxhbqeN1MmROkXGBUtun--GL3tiuf6jt_TayPPITu0oN23Gq5smhTpa-yDiIgWDIxLnlFbFEmULbdQwVOcLNYkfHI2B-t1aGQVZbPbQwU2yMVFKT-QBKvEs2waHW56I')"></div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">APR 26–27, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">Global Dentistry &amp; Oral Science</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Innovative restorative techniques, orthodontics, and craniofacial surgical updates.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">On-Demand + Q&amp;A</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=dentistry-japan-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 5 (Page 2) -->
+        <div class="hidden mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between">
+          <div>
+            <div class="aspect-video w-full mb-6 bg-[#090B10] border border-[#E2D9CC] flex items-center justify-center">
+              <span class="font-label-sm text-[#C6A35D] tracking-widest uppercase">Online • BST (UTC+1)</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">MAY 11–12, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">European Pharma &amp; Biologics Forum</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Next-generation mRNA therapeutics, continuous biomanufacturing, and clinical regulatory science.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=london-pharma-forum-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 6 (Page 2) -->
+        <div class="hidden mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between">
+          <div>
+            <div class="aspect-video w-full mb-6 bg-[#090B10] border border-[#E2D9CC] flex items-center justify-center">
+              <span class="font-label-sm text-[#C6A35D] tracking-widest uppercase">Online • CEST (UTC+2)</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">MAY 24–25, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">Global Health &amp; Epidemiology</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Pandemic preparedness, antimicrobial resistance policy, and cross-border surveillance protocols.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=geneva-global-health-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 7 (Page 2) -->
+        <div class="hidden mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between">
+          <div>
+            <div class="aspect-video w-full mb-6 bg-[#090B10] border border-[#E2D9CC] flex items-center justify-center">
+              <span class="font-label-sm text-[#C6A35D] tracking-widest uppercase">Online • GST (UTC+4)</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">JUN 7–8, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">Climate &amp; Environmental Systems</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Desalination membrane sustainability, carbon sequestration, and grid-scale renewable storage.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Interactive Workshop</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=dubai-environmental-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+        <!-- Card 8 (Page 2) -->
+        <div class="hidden mednex-card-luxury bg-white border border-[#E2D9CC] p-6 flex flex-col justify-between">
+          <div>
+            <div class="aspect-video w-full mb-6 bg-[#090B10] border border-[#E2D9CC] flex items-center justify-center">
+              <span class="font-label-sm text-[#C6A35D] tracking-widest uppercase">Online • EDT (UTC-4)</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[#8C7A5B] mb-2">JUN 17–18, 2027 • 100% ONLINE</div>
+            <h3 class="font-headline-sm text-[#0C0F0F] mb-3">Precision Medicine &amp; Pharma Congress</h3>
+            <p class="font-body-sm text-[#474744] mb-6">Targeted oncology biologics, AI-accelerated molecular docking, and pharmacogenomic trials.</p>
+          </div>
+          <div class="pt-4 border-t border-[#E2D9CC] flex items-center justify-between">
+            <span class="font-label-sm text-[#474744]">Live Stream</span>
+            <a class="font-label-md text-[#8C7A5B] hover:text-[#0C0F0F] flex items-center gap-1 font-bold" href="registration-checkout.html?conference=boston-biopharma-2027">Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 'Recorded Keynotes' — Presentation Videos Band -->
+  <section id="keynotes" data-carousel class="w-full bg-[#090B10] text-on-surface py-16 sm:py-20 px-6 lg:px-12 border-t border-[rgba(198,163,93,0.24)]">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-outline-variant">
+        <div>
+          <span class="font-label-sm text-primary block mb-2">CURATED ARCHIVAL MEDIA</span>
+          <h2 class="font-headline-lg text-on-background">Recorded Keynotes</h2>
+        </div>
+        <div class="flex gap-2">
+          <button data-carousel-prev type="button" aria-label="Previous keynote" class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:border-primary text-primary transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <button data-carousel-next type="button" aria-label="Next keynote" class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:border-primary text-primary transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      <!-- 4-column horizontal video strip -->
+      <div data-carousel-grid class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Video 1 -->
+        <div data-keynote-card data-speaker="Huang Weiling" data-field="Ophthalmology" tabindex="0" role="button" class="group cursor-pointer">
+          <div class="aspect-[4/3] mednex-media-frame bg-cover bg-center relative overflow-hidden mb-4 border border-outline-variant group-hover:border-primary transition-colors" role="img" aria-label="Prof. Huang Weiling, Ophthalmology keynote speaker" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNbCtA1bxcVEbM-oOr6uwMJ4QKQgsVMitJmMeu_oID14MP2xlDzCWCNpLRVWiZd7taDulY38-eMNXOX3Ftph76ECfd0nw6v0jwNfTQVDY_bvRijO6GxwbR7kCnPfARlbajXrr0fAS7rd4SND1m4Axkymk-Sc3p1eQPU_f4EmWmnmLOO8zOWy5ovu2fnUG2OMVJ6Z7pOttI3JnrHMbFsjKWBzbH08YSI5nHQUZ3md-g')">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border border-primary bg-[#0B0D12]/80 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="font-headline-sm text-on-background group-hover:text-primary transition-colors">Huang Weiling</h3>
+          <p class="font-label-sm text-on-surface-variant mt-1">Ophthalmology</p>
+        </div>
+        <!-- Video 2 -->
+        <div data-keynote-card data-speaker="John Gomez" data-field="Audiology" tabindex="0" role="button" class="group cursor-pointer">
+          <div class="aspect-[4/3] mednex-media-frame bg-cover bg-center relative overflow-hidden mb-4 border border-outline-variant group-hover:border-primary transition-colors" role="img" aria-label="Prof. John Gomez, Audiology keynote speaker" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTUx0zPBEpf4Q-lk15398WEd-u3YP8yVHWB1Cf1NhD4EJOvEMFVixK-E5z0KJzXIFoTUIEwMt2rMYksLQ2KaY5Io0s3Z1lxitQV2HwxyKFFwKdXrvQqLiMU74SMFYl1pHKqQd_MYRoWMBp68nbuaHf2zq-FoXbkXrp3WRpCwlzieTYfxrIkaY7dxT0YkXzsmMMWAHLYnhkEwLEX3DijRO16DBLupbTO8VrPZ8XDyw7')">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border border-primary bg-[#0B0D12]/80 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="font-headline-sm text-on-background group-hover:text-primary transition-colors">John Gomez</h3>
+          <p class="font-label-sm text-on-surface-variant mt-1">Audiology</p>
+        </div>
+        <!-- Video 3 -->
+        <div data-keynote-card data-speaker="Abdalla Abotaleb" data-field="Infectious Diseases" tabindex="0" role="button" class="group cursor-pointer">
+          <div class="aspect-[4/3] mednex-media-frame bg-cover bg-center relative overflow-hidden mb-4 border border-outline-variant group-hover:border-primary transition-colors" role="img" aria-label="Dr. Abdalla Abotaleb, Infectious Diseases keynote speaker" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKWqtKsmrnBVqynpe5K_hXCaGDHbz_XcGXsBWJvV7bPfd6P-bUhusPkndFQC7ZQKhwxUnRGk4nzgc2eFm0Tj3YIr_84WnPt3N3gw63q9Vzbgx-9RQoyeVQ3SW1jS3tfEqJZwCilc9euJAC7WvimqYQ7ClW7XB2Pef5USVp-t2XpJmROKI9eQkbq6A11khCkyXfORuXHArgmK3qmy5Xcturat6ueSpCGtISSUUix23f')">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border border-primary bg-[#0B0D12]/80 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="font-headline-sm text-on-background group-hover:text-primary transition-colors">Abdalla Abotaleb</h3>
+          <p class="font-label-sm text-on-surface-variant mt-1">Infectious Diseases</p>
+        </div>
+        <!-- Video 4 -->
+        <div data-keynote-card data-speaker="Neha Shah" data-field="ENT" tabindex="0" role="button" class="group cursor-pointer">
+          <div class="aspect-[4/3] mednex-media-frame bg-cover bg-center relative overflow-hidden mb-4 border border-outline-variant group-hover:border-primary transition-colors" role="img" aria-label="Dr. Neha Shah, ENT keynote speaker" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdoe3rssJI0ug7wMAeMWOIm5kQQwdRDOO5h8AgQ0_NpjxnIw3S-ehwNbiBkXo7zHFrwz4H7dk2dJlZcQUiDrnnNh6FnDOvTmFJ-gqsUtJB3TLe0gOlBCtyhLN62zo_k_PFBnm4QxSCixWQA20Knq_TkNi1p2qkjimENoTv_DtQqRDTt8TH1TYUDY8twtOKMpJvwGLDO-nEVsJxmj7Ko_-UGJoGDbng_Jodx1R4nxTN')">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full border border-primary bg-[#0B0D12]/80 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="font-headline-sm text-on-background group-hover:text-primary transition-colors">Neha Shah</h3>
+          <p class="font-label-sm text-on-surface-variant mt-1">ENT</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 'Past Presentations Archive' — Academic Index -->
+  <section id="archive" class="w-full bg-[#F7F4ED] text-[#0C0F0F] py-16 sm:py-20 px-6 lg:px-12">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-6 border-b border-[#D1C5B4] gap-6">
+        <div>
+          <span class="font-label-sm text-[#8C7A5B] block mb-2">SCHOLARLY REPOSITORY</span>
+          <h2 class="font-headline-lg text-[#0C0F0F]">Past Presentations Archive</h2>
+        </div>
+        <div class="w-full lg:w-96">
+          <div class="relative">
+            <label for="archive-search-input" class="sr-only">Search past presentations</label>
+            <input id="archive-search-input" class="w-full bg-white border border-[#D1C5B4] px-4 py-3 pl-10 text-[#0C0F0F] font-body-sm focus:outline-none focus:border-[#8C7A5B]" placeholder="Search by title, author, DOI, or institution..." type="text"/>
+            <span class="material-symbols-outlined absolute left-3 top-3.5 text-[#8C7A5B] text-lg" aria-hidden="true">search</span>
+          </div>
+        </div>
+      </div>
+      <!-- 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left Sticky Track Sidebar -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+          <a data-archive-track="infectious-diseases" class="flex items-center justify-between p-4 bg-white border-l-2 border-[#C6A35D] text-[#0C0F0F] font-medium shadow-sm" href="#archive">
+            <span class="font-body-sm">Infectious Diseases &amp; Microbiology</span>
+            <span class="font-label-sm text-[#8C7A5B]">[5]</span>
+          </a>
+          <a data-archive-track="big-data-ai" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">Big Data, Data Science &amp; AI</span>
+            <span class="font-label-sm text-[#8C7A5B]">[4]</span>
+          </a>
+          <a data-archive-track="ent-audiology" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">ENT &amp; Audiology</span>
+            <span class="font-label-sm text-[#8C7A5B]">[4]</span>
+          </a>
+          <a data-archive-track="nursing-healthcare" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">Nursing &amp; Healthcare</span>
+            <span class="font-label-sm text-[#8C7A5B]">[3]</span>
+          </a>
+          <a data-archive-track="climate-change" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">Climate Change</span>
+            <span class="font-label-sm text-[#8C7A5B]">[3]</span>
+          </a>
+          <a data-archive-track="vision-science" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">Vision Science &amp; Eye</span>
+            <span class="font-label-sm text-[#8C7A5B]">[3]</span>
+          </a>
+          <a data-archive-track="neurology" class="flex items-center justify-between p-4 hover:bg-white/50 text-[#474744] hover:text-[#0C0F0F] transition-colors border-l-2 border-transparent" href="#archive">
+            <span class="font-body-sm">Neurology</span>
+            <span class="font-label-sm text-[#8C7A5B]">[3]</span>
+          </a>
+        </div>
+        <!-- Right Column -->
+        <div id="archive-papers-list" class="lg:col-span-8 bg-white border border-[#D1C5B4] divide-y divide-[#E2D9CC]">
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F0]/50 transition-colors">
+            <div class="space-y-1">
+              <span class="font-label-sm text-[#8C7A5B]">DOI: 10.1016/mednexcon.2026.0194</span>
+              <h4 class="font-headline-sm text-[#0C0F0F]">Genomic Surveillance of Antimicrobial Resistance Vectors in Post-Pandemic Metropolises</h4>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="font-body-sm font-medium text-[#0C0F0F]">Dr. H. Al-Mansoor</div>
+              <div class="font-label-sm text-[#474744]">Geneva Institute of Virology</div>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F0]/50 transition-colors">
+            <div class="space-y-1">
+              <span class="font-label-sm text-[#8C7A5B]">DOI: 10.1016/mednexcon.2026.0195</span>
+              <h4 class="font-headline-sm text-[#0C0F0F]">Stochastic Modeling of Viral Mutation Rates in Zoonotic Spillover Events</h4>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="font-body-sm font-medium text-[#0C0F0F]">Prof. E. Vance</div>
+              <div class="font-label-sm text-[#474744]">Oxford Centre for Tropical Medicine</div>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F0]/50 transition-colors">
+            <div class="space-y-1">
+              <span class="font-label-sm text-[#8C7A5B]">DOI: 10.1016/mednexcon.2026.0196</span>
+              <h4 class="font-headline-sm text-[#0C0F0F]">Efficacy Profile of Novel Monoclonal Antibodies Against Resistant Pathogens</h4>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="font-body-sm font-medium text-[#0C0F0F]">Dr. S. Kurosawa</div>
+              <div class="font-label-sm text-[#474744]">Tokyo Medical Research Hub</div>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F0]/50 transition-colors">
+            <div class="space-y-1">
+              <span class="font-label-sm text-[#8C7A5B]">DOI: 10.1016/mednexcon.2026.0197</span>
+              <h4 class="font-headline-sm text-[#0C0F0F]">Nosocomial Transmission Dynamics in High-Density Intensive Care Units</h4>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="font-body-sm font-medium text-[#0C0F0F]">Dr. M. Dupont</div>
+              <div class="font-label-sm text-[#474744]">Sorbonne University Hospital</div>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5F0]/50 transition-colors">
+            <div class="space-y-1">
+              <span class="font-label-sm text-[#8C7A5B]">DOI: 10.1016/mednexcon.2026.0198</span>
+              <h4 class="font-headline-sm text-[#0C0F0F]">Metagenomic Analysis of Wastewater Microbiomes for Early Pathogen Detection</h4>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+              <div class="font-body-sm font-medium text-[#0C0F0F]">Prof. L. Chen</div>
+              <div class="font-label-sm text-[#474744]">National University of Singapore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6. Footer & Live Chat -->
+<footer id="contact" class="w-full bg-[#F7F4ED] text-[#0C0F0F] border-t border-[#D1C5B4] pt-16 pb-24">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <!-- Col 1 -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 border border-[#0C0F0F] flex items-center justify-center font-headline-md font-bold text-[#0C0F0F]">M</div>
+          <span class="font-headline-md font-semibold text-[#0C0F0F] text-base tracking-[0.14em]">MEDNEXCON</span>
+        </div>
+        <p class="font-body-sm text-[#474744]">Upholding the pinnacle of global scientific and medical discourse through rigorous peer-reviewed institutional symposia.</p>
+      </div>
+      <!-- Col 2 -->
+      <div class="space-y-4">
+        <h4 class="font-headline-sm text-[#0C0F0F]">Virtual Symposia</h4>
+        <ul class="space-y-2 font-body-sm text-[#474744]">
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="ai-summit-2027.html">AI &amp; Data Science 2027</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="conferences.html?domain=Engineering">Materials &amp; Robotics</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="conferences.html?domain=Pharma">Pharma &amp; Biologics</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="conferences.html?domain=Environmental">Climate &amp; Earth Systems</a></li>
+        </ul>
+      </div>
+      <!-- Col 3 -->
+      <div class="space-y-4">
+        <h4 class="font-headline-sm text-[#0C0F0F]">Institutional</h4>
+        <ul class="space-y-2 font-body-sm text-[#474744]">
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="#accreditation" data-info-modal="accreditation">Accreditation</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="#board" data-info-modal="board">Scientific Board</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="#ethics" data-info-modal="ethics">Ethics &amp; Guidelines</a></li>
+          <li><a class="hover:text-[#0C0F0F] transition-colors" href="#press" data-info-modal="press">Press &amp; Media</a></li>
+        </ul>
+      </div>
+      <!-- Col 4 -->
+      <div class="space-y-4">
+        <h4 class="font-headline-sm text-[#0C0F0F]">Contact</h4>
+        <p class="font-body-sm text-[#474744]">Inquiries: <a href="mailto:contact@mednexcon.com" class="underline hover:text-[#0C0F0F]">contact@mednexcon.com</a></p>
+        <p class="font-body-sm text-[#474744]">Delivery Model: 100% Online Global Conference Secretariat</p>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-[#D1C5B4] flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <p class="font-label-sm text-[#474744]">© 2026–2027 MEDNEXCON. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 font-label-sm text-[#474744]">
+        <a class="hover:text-[#0C0F0F] transition-colors" href="#terms" data-info-modal="terms">Terms</a>
+        <a class="hover:text-[#0C0F0F] transition-colors" href="#privacy" data-info-modal="privacy">Privacy</a>
+        <a class="hover:text-[#0C0F0F] transition-colors" href="#contact">Contact</a>
+        <a class="hover:text-[#0C0F0F] transition-colors" href="#support" data-info-modal="support">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Live Chat Widget -->
+<div id="mednex-chat-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+  <button id="mednex-chat-toggle" type="button" class="bg-[#090B10] text-on-surface border border-primary px-4 py-2.5 sm:px-5 sm:py-3 rounded-full flex items-center gap-2.5 sm:gap-3 shadow-xl hover:bg-surface-container-highest transition-all group">
+    <span class="material-symbols-outlined text-primary" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">chat</span>
+    <span class="font-label-md text-on-surface">Chat with MEDNEXCON</span>
+    <span id="mednex-chat-badge" class="w-5 h-5 bg-primary text-on-primary rounded-full font-label-sm flex items-center justify-center font-bold">1</span>
+  </button>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

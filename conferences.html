@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Explore the 2027 MEDNEXCON 100% online virtual symposia calendar across AI, Health, Engineering, Pharma, and Environmental Sciences."/>
+  <title>MEDNEXCON — 2027 Online Symposia Directory</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C6A35D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E7C178' font-family='Georgia,serif' font-size='36' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#090B10",
+            "on-secondary": "#2e3036",
+            "on-tertiary": "#30312e",
+            "surface-container-highest": "#333535",
+            "on-primary-fixed-variant": "#5c4303",
+            "surface-container-lowest": "#0c0f0f",
+            "inverse-surface": "#e2e2e2",
+            "inverse-on-surface": "#2f3131",
+            "on-error": "#690005",
+            "on-secondary-container": "#b4b5bc",
+            "primary-fixed": "#ffdea2",
+            "on-primary-container": "#503900",
+            "primary-fixed-dim": "#e7c178",
+            "on-tertiary-fixed": "#1b1c19",
+            "on-surface-variant": "#d1c5b4",
+            "surface-bright": "#37393a",
+            "surface-container": "#13161f",
+            "secondary-fixed-dim": "#c6c6cd",
+            "surface-container-high": "#282a2b",
+            "secondary": "#c6c6cd",
+            "on-tertiary-fixed-variant": "#474744",
+            "outline-variant": "#4d4639",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#1a1b21",
+            "surface-container-low": "#1a1c1c",
+            "outline": "#998f80",
+            "on-surface": "#e2e2e2",
+            "error-container": "#93000a",
+            "tertiary": "#c8c6c2",
+            "on-background": "#e2e2e2",
+            "tertiary-fixed": "#e4e2dd",
+            "on-secondary-fixed-variant": "#45474d",
+            "inverse-primary": "#765a1b",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#c6a35d",
+            "surface": "#090B10",
+            "secondary-container": "#45474d",
+            "surface-tint": "#e7c178",
+            "tertiary-fixed-dim": "#c8c6c2",
+            "surface-dim": "#090B10",
+            "primary": "#C6A35D",
+            "secondary-fixed": "#e2e2e9",
+            "on-primary": "#090B10",
+            "surface-variant": "#333535",
+            "on-primary-fixed": "#261900",
+            "on-tertiary-container": "#3d3d3a",
+            "tertiary-container": "#a9a8a4",
+            "ivory": "#F7F4ED",
+            "ivory-dark": "#E5E2D9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "3rem",
+            "margin": "3rem",
+            "gutter": "2rem",
+            "space-md": "1.5rem",
+            "space-xs": "0.5rem",
+            "space-sm": "1rem",
+            "space-xl": "6rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope", "sans-serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "headline-sm": ["Cormorant Garamond", "Georgia", "serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-md": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-lg": ["Cormorant Garamond", "Georgia", "serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "mono": ["IBM Plex Mono", "monospace"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.14em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.16em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["13.5px", { "lineHeight": "21px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body data-page="conferences" class="bg-background text-on-surface font-body-md antialiased selection:bg-primary selection:text-on-primary">
+
+<!-- Unified Sticky Obsidian Header -->
+<header class="sticky top-0 w-full z-50 bg-[#090B10]/95 backdrop-blur-md border-b border-[rgba(198,163,93,0.24)]">
+  <div class="flex justify-between items-center w-full px-6 lg:px-12 max-w-[1440px] mx-auto h-20">
+    <a class="flex items-center gap-3.5 shrink-0" href="index.html">
+      <div class="w-10 h-10 border border-[#C6A35D] flex items-center justify-center font-headline-md font-semibold text-[#E7C178] text-xl">M</div>
+      <span class="font-headline-md font-semibold text-[#E7C178] text-lg sm:text-xl tracking-[0.14em] whitespace-nowrap">MEDNEXCON</span>
+    </a>
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-label-md text-[11px] uppercase tracking-[0.08em]">
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html">Home</a>
+      <a class="text-[#E7C178] font-bold border-b-2 border-[#C6A35D] pb-1 whitespace-nowrap" href="conferences.html">Conferences</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="ai-summit-2027.html">AI Summit 2027</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#keynotes">Keynotes</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#archive">Archive</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-[#C6A35D] text-[#E7C178] font-label-md text-[11px] uppercase tracking-[0.08em] hover:bg-[#C6A35D]/10 transition-all duration-200 whitespace-nowrap" href="abstract-submission.html">Submit Abstract</a>
+      <a class="hidden sm:inline-flex items-center justify-center px-5 py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md text-[11px] uppercase tracking-[0.08em] font-bold hover:bg-[#E7C178] transition-all duration-200 whitespace-nowrap" href="registration-checkout.html">Register</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-10 h-10 border border-[#4d4639] flex items-center justify-center text-[#E7C178]">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#090B10] border-t border-[rgba(198,163,93,0.25)] px-6 py-4 space-y-3">
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html">Home</a>
+    <a class="block font-label-md text-[#E7C178] font-bold py-1.5" href="conferences.html">Conferences</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="ai-summit-2027.html">AI Summit 2027</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#keynotes">Keynotes</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#archive">Archive</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#contact">Contact</a>
+    <div class="pt-2 border-t border-[#4d4639] flex gap-3">
+      <a class="flex-1 text-center py-2 border border-[#C6A35D] text-[#E7C178] font-label-md" href="abstract-submission.html">Submit Abstract</a>
+      <a class="flex-1 text-center py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md font-bold" href="registration-checkout.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<!-- Obsidian Directory Header -->
+<section class="bg-background mednex-hero-glow border-b border-outline-variant pt-14 sm:pt-16 pb-12 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="mb-4 flex items-center gap-3">
+          <span class="w-5 h-px bg-[#C6A35D] inline-block"></span>
+          <span class="text-[#E7C178] font-label-md text-label-md tracking-[0.18em] uppercase">2027 • 100% ONLINE SYMPOSIUM CALENDAR</span>
+        </div>
+        <h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-headline-xl font-semibold text-[#F7F4ED] max-w-4xl">
+          Upcoming <span class="italic font-normal text-[#E7C178]">Online</span> Conferences
+        </h1>
+      </div>
+      <a id="dir-signin-btn" class="inline-flex items-center justify-center px-5 py-2.5 border border-primary text-primary hover:bg-primary hover:text-on-primary transition-all duration-200 text-label-md font-label-md shrink-0 self-start sm:self-end" href="#portal-signin">
+        Virtual Portal Sign In
+      </a>
+    </div>
+    <!-- Clean 2-Row Responsive Filter Bar -->
+    <div class="bg-surface-container border border-outline-variant p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <!-- Search Input -->
+      <div class="relative md:col-span-8">
+        <label for="dir-search" class="sr-only">Search online conferences</label>
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-outline">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">search</span>
+        </span>
+        <input id="dir-search" class="w-full bg-background border border-outline-variant pl-10 pr-4 py-2.5 text-on-surface text-body-sm focus:outline-none focus:border-primary" placeholder="Search by conference title, specialty, or broadcast timezone..." type="text"/>
+      </div>
+      <!-- Domain Dropdown -->
+      <div class="md:col-span-4">
+        <label for="dir-domain" class="sr-only">Filter by domain</label>
+        <select id="dir-domain" class="w-full bg-background border border-outline-variant px-3 py-2.5 text-on-surface text-body-sm focus:outline-none focus:border-primary">
+          <option value="all">All Domains</option>
+          <option value="Health">Health</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Pharma">Pharma</option>
+          <option value="Environmental">Environmental Sciences</option>
+          <option value="Technology">Technology</option>
+        </select>
+      </div>
+      <!-- Schedule Month Pill Bar -->
+      <div class="md:col-span-7 flex flex-wrap items-center gap-2">
+        <button data-month-filter="all" type="button" class="px-3 py-1.5 bg-primary text-on-primary text-label-sm font-label-sm whitespace-nowrap">All 2027</button>
+        <button data-month-filter="April" type="button" class="px-3 py-1.5 bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">April 2027</button>
+        <button data-month-filter="May" type="button" class="px-3 py-1.5 bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">May 2027</button>
+        <button data-month-filter="June" type="button" class="px-3 py-1.5 bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">June 2027</button>
+        <button data-month-filter="July" type="button" class="px-3 py-1.5 bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">July 2027</button>
+      </div>
+      <!-- Online Delivery Format Toggle -->
+      <div class="md:col-span-5 flex md:justify-end">
+        <div class="inline-flex flex-wrap items-center border border-outline-variant bg-background p-0.5">
+          <button data-format-filter="all" type="button" class="px-3 py-1.5 bg-surface text-primary text-label-sm font-label-sm whitespace-nowrap">All Online</button>
+          <button data-format-filter="Live Stream" type="button" class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">Live Stream</button>
+          <button data-format-filter="Interactive Workshop" type="button" class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">Workshop</button>
+          <button data-format-filter="On-Demand + Q&A" type="button" class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm whitespace-nowrap">On-Demand + Q&amp;A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Online Conference Directory -->
+<section id="directory" class="bg-ivory text-background py-16 sm:py-20 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto">
+
+    <!-- April 2027 Section -->
+    <div data-month-section class="mb-16">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="font-label-md text-label-md text-[#8C7A5B] tracking-widest uppercase">APRIL 2027 — ONLINE VIRTUAL SYMPOSIA</h2>
+        <div class="h-px bg-outline-variant flex-1 opacity-40"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-conf-card data-domain="Technology" data-month="April" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 8–10, 2027 • SGT</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">AI &amp; Data Science Summit</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Exploring generative architectures, neural network scaling, and ethical paradigms in automated global intelligence networks.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="AI & Data Science Summit" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="ai-summit-2027.html">
+              Explore <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Engineering" data-month="April" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 12–13, 2027 • SGT</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#0B0D12] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">MatNano Virtual Congress 2027</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Advanced nanomaterials for quantum computing substrates, energy harvesting membranes, and molecular engineering applications.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="MatNano Virtual Congress 2027" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=matnano-singapore-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Health" data-month="April" data-format="Interactive Workshop" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 15–16, 2027 • UTC</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">Online Workshop</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Global Health Informatics</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Interoperable electronic health record protocols, predictive epidemiological modeling, and secure clinical data ecosystems.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Global Health Informatics" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=global-health-informatics-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Health" data-month="April" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 19–20, 2027 • JST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">International Cardiology Forum</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Recent breakthroughs in minimally invasive valvular repair, molecular cardiology, and autonomous cardiac rhythm monitoring.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="International Cardiology Forum" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=cardiology-tokyo-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Health" data-month="April" data-format="On-Demand + Q&A" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 26–27, 2027 • JST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#0B0D12] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">On-Demand + Q&amp;A</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Global Dentistry &amp; Oral Science Summit</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Bioceramic scaffolds in endodontics, AI-driven cephalometric diagnostics, and advanced periodontal regenerative techniques.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Global Dentistry & Oral Science Summit" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=dentistry-japan-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Engineering" data-month="April" data-format="Interactive Workshop" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">APR 28–29, 2027 • JST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">Online Workshop</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Advanced Robotics &amp; AI</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Cognitive robotic kinematics, human-robot collaborative environments, and autonomous tactile sensation arrays.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Advanced Robotics & AI" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=advanced-robotics-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- May 2027 Section -->
+    <div data-month-section class="mb-16">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="font-label-md text-label-md text-[#8C7A5B] tracking-widest uppercase">MAY 2027 — ONLINE VIRTUAL SYMPOSIA</h2>
+        <div class="h-px bg-outline-variant flex-1 opacity-40"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-conf-card data-domain="Pharma" data-month="May" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">MAY 11–12, 2027 • BST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">European Pharma &amp; Biologics Forum</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Next-generation mRNA therapeutics, continuous biomanufacturing, and regulatory harmonization in clinical trials.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="European Pharma & Biologics Forum" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=london-pharma-forum-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Health" data-month="May" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">MAY 24–25, 2027 • CEST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#0B0D12] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Global Health &amp; Epidemiology Assembly</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Pandemic preparedness, antimicrobial resistance policy, and cross-border epidemiological surveillance protocols.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Global Health & Epidemiology Assembly" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=geneva-global-health-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- June–July 2027 Section -->
+    <div data-month-section>
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="font-label-md text-label-md text-[#8C7A5B] tracking-widest uppercase">JUNE &amp; JULY 2027 — ONLINE VIRTUAL SYMPOSIA</h2>
+        <div class="h-px bg-outline-variant flex-1 opacity-40"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-conf-card data-domain="Environmental" data-month="June" data-format="Interactive Workshop" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">JUN 7–8, 2027 • GST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">Online Workshop</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Climate &amp; Environmental Systems Symposium</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Desalination membrane sustainability, arid-zone carbon sequestration, and grid-scale renewable storage.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Climate & Environmental Systems Symposium" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=dubai-environmental-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Pharma" data-month="June" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">JUN 17–18, 2027 • EDT</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#0B0D12] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Precision Medicine &amp; Pharma Congress</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Targeted oncology biologics, AI-accelerated molecular docking, and pharmacogenomic trial stratification.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Precision Medicine & Pharma Congress" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=boston-biopharma-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Engineering" data-month="July" data-format="On-Demand + Q&A" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">JUL 5–6, 2027 • CEST</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">On-Demand + Q&amp;A</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Autonomous Systems Engineering Summit</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Safety-critical control systems, industrial digital twins, and formally verified embedded architectures.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Autonomous Systems Engineering Summit" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=munich-engineering-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div data-conf-card data-domain="Environmental" data-month="July" data-format="Live Stream" class="mednex-card-luxury bg-white border border-[#E5E2D9] p-6 sm:p-8 flex flex-col justify-between rounded-[4px]">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-4">
+              <span class="text-xs font-mono text-[#6e6558]">JUL 19–20, 2027 • UTC</span>
+              <span class="px-2 py-1 bg-[#F7F5F0] text-[#8C7A5B] text-label-sm font-label-sm border border-[#E5E2D9] whitespace-nowrap">100% Online • Live</span>
+            </div>
+            <h3 class="font-headline-md text-2xl font-medium text-[#0B0D12] mb-3">Global Earth Observation &amp; Carbon Forum</h3>
+            <p class="text-body-sm text-[#4d4639] mb-6">Satellite hyperspectral monitoring, methane plume attribution, and international climate modeling benchmarks.</p>
+          </div>
+          <div class="pt-6 border-t border-[#E5E2D9] flex items-center justify-between">
+            <a data-download-brochure="Global Earth Observation & Carbon Forum" class="text-xs font-mono text-[#4d4639] hover:text-[#0B0D12] underline decoration-1 underline-offset-4" href="#brochure">Download Prospectus</a>
+            <a class="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#8C7A5B] hover:text-[#0B0D12]" href="registration-checkout.html?conference=global-climate-virtual-2027">
+              Register <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dir-empty-state" class="hidden bg-white border border-[#E5E2D9] p-12 text-center rounded-[4px] mt-8">
+      <p class="font-headline-md text-2xl text-[#0B0D12] mb-2">No matching online conferences found</p>
+      <p class="text-body-sm text-[#4d4639] mb-6">Adjust your domain, month, or broadcast format filters to view scheduled 2027 virtual symposia.</p>
+      <button id="dir-reset-btn" type="button" class="px-6 py-2.5 bg-[#0B0D12] text-white font-mono text-xs uppercase tracking-wider hover:bg-primary hover:text-[#0B0D12] transition-colors">Reset Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Component -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full px-6 lg:px-12 py-space-md max-w-[1440px] mx-auto gap-6 text-center md:text-left">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 border border-primary flex items-center justify-center text-primary font-headline-md font-bold text-sm">M</div>
+      <span class="font-headline-md font-semibold text-primary text-base tracking-[0.14em]">MEDNEXCON</span>
+    </div>
+    <p class="text-label-sm font-label-sm text-on-surface-variant">© 2026–2027 MEDNEXCON. 100% Online Global Symposia.</p>
+    <div class="flex flex-wrap justify-center items-center gap-6">
+      <a class="text-on-surface-variant hover:text-on-surface transition-all duration-200 text-label-sm font-label-sm" href="#terms" data-info-modal="terms">Terms</a>
+      <a class="text-on-surface-variant hover:text-on-surface transition-all duration-200 text-label-sm font-label-sm" href="#privacy" data-info-modal="privacy">Privacy</a>
+      <a class="text-on-surface-variant hover:text-on-surface transition-all duration-200 text-label-sm font-label-sm" href="index.html#contact">Contact</a>
+      <a class="text-on-surface-variant hover:text-on-surface transition-all duration-200 text-label-sm font-label-sm" href="#support" data-info-modal="support">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

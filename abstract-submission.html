@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Submit research abstracts and manuscripts for peer review at MEDNEXCON 2027 international symposia."/>
+  <title>MEDNEXCON — Abstract Submission Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C6A35D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E7C178' font-family='Georgia,serif' font-size='36' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#45474d",
+            "primary-fixed": "#ffdea2",
+            "on-surface": "#e2e2e2",
+            "surface-container-lowest": "#0c0f0f",
+            "secondary-fixed-dim": "#c6c6cd",
+            "surface-dim": "#090b10",
+            "surface-container-low": "#1a1c1c",
+            "primary": "#e7c178",
+            "on-surface-variant": "#d1c5b4",
+            "outline-variant": "#4d4639",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#37393a",
+            "on-primary-fixed-variant": "#5c4303",
+            "tertiary-fixed-dim": "#c8c6c2",
+            "tertiary-fixed": "#e4e2dd",
+            "on-tertiary-container": "#3d3d3a",
+            "surface-container-highest": "#333535",
+            "on-background": "#e2e2e2",
+            "inverse-surface": "#e2e2e2",
+            "primary-fixed-dim": "#e7c178",
+            "surface": "#090b10",
+            "tertiary": "#c8c6c2",
+            "inverse-primary": "#765a1b",
+            "inverse-on-surface": "#2f3131",
+            "on-error": "#690005",
+            "on-tertiary": "#30312e",
+            "on-tertiary-fixed": "#1b1c19",
+            "on-secondary-fixed": "#1a1b21",
+            "secondary-fixed": "#e2e2e9",
+            "surface-container": "#1e2020",
+            "surface-variant": "#333535",
+            "surface-tint": "#e7c178",
+            "on-secondary-fixed-variant": "#45474d",
+            "background": "#090b10",
+            "tertiary-container": "#a9a8a4",
+            "on-primary-container": "#503900",
+            "surface-container-high": "#282a2b",
+            "outline": "#998f80",
+            "on-secondary": "#2e3036",
+            "error-container": "#93000a",
+            "on-secondary-container": "#b4b5bc",
+            "secondary": "#c6c6cd",
+            "error": "#ffb4ab",
+            "on-primary": "#402d00",
+            "primary-container": "#c6a35d",
+            "on-tertiary-fixed-variant": "#474744",
+            "on-primary-fixed": "#261900",
+            "silk": "#F7F4ED",
+            "silk-light": "#FAF8F4",
+            "obsidian": "#090B10",
+            "champagne": "#C6A35D"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "6rem",
+            "margin": "3rem",
+            "space-md": "1.5rem",
+            "space-sm": "1rem",
+            "space-xs": "0.5rem",
+            "space-lg": "3rem",
+            "gutter": "2rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "headline-sm": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-md": ["Cormorant Garamond", "Georgia", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "headline-lg": ["Cormorant Garamond", "Georgia", "serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["Cormorant Garamond", "Georgia", "serif"],
+            "mono": ["IBM Plex Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-lg": ["17px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-sm": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+            "headline-md": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.14em", "fontWeight": "600"}],
+            "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.16em", "fontWeight": "600"}],
+            "headline-lg": ["40px", {"lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+            "body-sm": ["13.5px", {"lineHeight": "21px", "fontWeight": "400"}],
+            "headline-xl": ["56px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body data-page="abstract" class="bg-obsidian text-on-background font-body-md antialiased selection:bg-champagne selection:text-obsidian">
+
+<!-- Unified Sticky Obsidian Header -->
+<header class="sticky top-0 w-full z-50 bg-[#090B10]/95 backdrop-blur-md border-b border-[rgba(198,163,93,0.24)]">
+  <div class="flex justify-between items-center w-full px-6 lg:px-12 max-w-[1440px] mx-auto h-20">
+    <a class="flex items-center gap-3.5 shrink-0" href="index.html">
+      <div class="w-10 h-10 border border-[#C6A35D] flex items-center justify-center font-headline-md font-semibold text-[#E7C178] text-xl">M</div>
+      <span class="font-headline-md font-semibold text-[#E7C178] text-lg sm:text-xl tracking-[0.14em] whitespace-nowrap">MEDNEXCON</span>
+    </a>
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-label-md text-[11px] uppercase tracking-[0.08em]">
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html">Home</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="conferences.html">Conferences</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="ai-summit-2027.html">AI Summit 2027</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#keynotes">Keynotes</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#archive">Archive</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 border-2 border-[#E7C178] bg-[#C6A35D]/15 text-[#E7C178] font-label-md text-[11px] uppercase tracking-[0.08em] font-bold whitespace-nowrap" href="abstract-submission.html">Submit Abstract</a>
+      <a class="hidden sm:inline-flex items-center justify-center px-5 py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md text-[11px] uppercase tracking-[0.08em] font-bold hover:bg-[#E7C178] transition-all duration-200 whitespace-nowrap" href="registration-checkout.html">Register</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-10 h-10 border border-[#4d4639] flex items-center justify-center text-[#E7C178]">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#0B0D12] border-t border-[rgba(198,163,93,0.25)] px-6 py-4 space-y-3">
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html">Home</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="conferences.html">Conferences</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="ai-summit-2027.html">AI Summit 2027</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#keynotes">Keynotes</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#archive">Archive</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#contact">Contact</a>
+    <div class="pt-2 border-t border-[#4d4639] flex gap-3">
+      <a class="flex-1 text-center py-2 border border-[#E7C178] bg-[#C6A35D]/15 text-[#E7C178] font-label-md font-bold" href="abstract-submission.html">Submit Abstract</a>
+      <a class="flex-1 text-center py-2 bg-[#C6A35D] text-[#0B0D12] font-label-md font-bold" href="registration-checkout.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<!-- Full-width dark editorial banner -->
+<section class="bg-obsidian mednex-hero-glow py-14 sm:py-20 px-6 lg:px-12 border-b border-outline-variant">
+  <div class="max-w-[840px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
+    <div>
+      <div class="font-label-md text-[#E7C178] mb-3 tracking-[0.18em] uppercase flex items-center gap-2">
+        <span class="w-2 h-2 bg-champagne inline-block"></span>
+        CALL FOR ABSTRACTS • DEADLINE FEB 20, 2027
+      </div>
+      <h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-headline-xl text-silk">Submit Your <span class="italic font-normal text-[#E7C178]">Research</span> Abstract</h1>
+    </div>
+    <div class="w-full md:w-auto">
+      <a id="abstract-template-btn" class="w-full md:w-auto justify-center inline-flex items-center gap-2 px-6 py-3 border border-champagne text-champagne font-label-md hover:bg-champagne hover:text-obsidian transition-all duration-200 rounded-none whitespace-nowrap" href="#download-template">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+        <span>Download Abstract Template (.DOCX)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Centered Form Container -->
+<main class="bg-silk text-obsidian py-12 sm:py-20 px-4 sm:px-6 lg:px-12">
+  <div class="max-w-[840px] mx-auto bg-white border border-outline-variant/60 p-5 sm:p-8 md:p-12 shadow-[0_24px_60px_-24px_rgba(11,13,18,0.12)] rounded-none">
+    <form id="abstract-submission-form" class="space-y-12">
+      <!-- Step 01 — Presenting Author -->
+      <div>
+        <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-stone-200">
+          <span class="font-label-md text-champagne">01</span>
+          <h2 class="font-headline-sm text-obsidian uppercase tracking-wider">Presenting Author Information</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="abs-title" class="block font-label-sm text-stone-600 mb-2 uppercase">Title</label>
+            <select id="abs-title" name="author_title" class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0">
+              <option value="Dr.">Dr.</option>
+              <option value="Prof.">Prof.</option>
+              <option value="Mr.">Mr.</option>
+              <option value="Ms.">Ms.</option>
+              <option value="Mx.">Mx.</option>
+            </select>
+          </div>
+          <div>
+            <label for="abs-author-name" class="block font-label-sm text-stone-600 mb-2 uppercase">Full Name *</label>
+            <input id="abs-author-name" name="author_name" required class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0" placeholder="e.g. Alistair Vance" type="text"/>
+          </div>
+          <div>
+            <label for="abs-email" class="block font-label-sm text-stone-600 mb-2 uppercase">Institutional Email *</label>
+            <input id="abs-email" name="author_email" required class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0" placeholder="alistair.vance@institution.edu" type="email"/>
+          </div>
+          <div>
+            <label for="abs-institution" class="block font-label-sm text-stone-600 mb-2 uppercase">Institution / Affiliation *</label>
+            <input id="abs-institution" name="institution" required class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0" placeholder="Global Institute of Advanced Sciences" type="text"/>
+          </div>
+          <div>
+            <label for="abs-country" class="block font-label-sm text-stone-600 mb-2 uppercase">Country *</label>
+            <select id="abs-country" name="country" class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0">
+              <option value="Singapore">Singapore</option>
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Switzerland">Switzerland</option>
+              <option value="Japan">Japan</option>
+              <option value="Germany">Germany</option>
+              <option value="UAE">United Arab Emirates</option>
+              <option value="India">India</option>
+              <option value="Australia">Australia</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="abs-orcid" class="block font-label-sm text-stone-600 mb-2 uppercase">ORCID iD (Optional)</label>
+            <input id="abs-orcid" name="orcid" class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0" placeholder="0000-0002-1825-0097" type="text"/>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-stone-200"/>
+
+      <!-- Step 02 — Presentation Classification -->
+      <div>
+        <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-stone-200">
+          <span class="font-label-md text-champagne">02</span>
+          <h2 class="font-headline-sm text-obsidian uppercase tracking-wider">Presentation Classification</h2>
+        </div>
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="abs-conference" class="block font-label-sm text-stone-600 mb-2 uppercase">Target Conference</label>
+              <select id="abs-conference" name="conference" class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0">
+                <option value="ai-summit-2027">AI &amp; Data Science Summit 2027 — 100% Online</option>
+                <option value="matnano-singapore-2027">MatNano Virtual Congress 2027 — 100% Online</option>
+                <option value="global-health-informatics-2027">Global Health Informatics — 100% Online</option>
+                <option value="cardiology-tokyo-2027">International Cardiology Forum — 100% Online</option>
+                <option value="dentistry-japan-2027">Global Dentistry &amp; Oral Science Summit — 100% Online</option>
+                <option value="advanced-robotics-2027">Advanced Robotics &amp; AI — 100% Online</option>
+                <option value="london-pharma-forum-2027">European Pharma &amp; Biologics Forum — 100% Online</option>
+                <option value="geneva-global-health-2027">Global Health &amp; Epidemiology Assembly — 100% Online</option>
+                <option value="dubai-environmental-2027">Climate &amp; Environmental Systems — 100% Online</option>
+                <option value="boston-biopharma-2027">Precision Medicine &amp; Pharma Congress — 100% Online</option>
+                <option value="munich-engineering-2027">Autonomous Systems Engineering Summit — 100% Online</option>
+                <option value="global-climate-virtual-2027">Global Earth Observation &amp; Carbon Forum — 100% Online</option>
+              </select>
+            </div>
+            <div>
+              <label for="abs-session" class="block font-label-sm text-stone-600 mb-2 uppercase">Scientific Session / Track</label>
+              <select id="abs-session" name="session" class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0">
+                <option value="01. Generative AI & Foundation Models">01. Generative AI &amp; Foundation Models</option>
+                <option value="02. Explainable AI in Clinical Healthcare">02. Explainable AI in Clinical Healthcare</option>
+                <option value="03. Data Observability & Enterprise Architecture">03. Data Observability &amp; Enterprise Architecture</option>
+                <option value="04. AI Ethics, Governance & EU AI Act">04. AI Ethics, Governance &amp; EU AI Act</option>
+                <option value="05. Machine Learning Security & Privacy">05. Machine Learning Security &amp; Privacy</option>
+                <option value="06. Satellite Imagery & Climate Modeling">06. Satellite Imagery &amp; Climate Modeling</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-label-sm text-stone-600 mb-2 uppercase">Presentation Category</span>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-2">
+              <label class="mednex-radio-card border border-stone-300 p-4 text-center cursor-pointer hover:border-champagne transition-all flex flex-col items-center justify-center">
+                <input class="sr-only" name="category" type="radio" value="Keynote"/>
+                <span class="font-label-md text-obsidian">Keynote</span>
+              </label>
+              <label class="mednex-radio-card border-2 border-champagne bg-silk-light p-4 text-center cursor-pointer transition-all flex flex-col items-center justify-center">
+                <input checked="" class="sr-only" name="category" type="radio" value="Oral Presentation"/>
+                <span class="font-label-md text-obsidian font-bold">Oral Presentation</span>
+              </label>
+              <label class="mednex-radio-card border border-stone-300 p-4 text-center cursor-pointer hover:border-champagne transition-all flex flex-col items-center justify-center">
+                <input class="sr-only" name="category" type="radio" value="Poster"/>
+                <span class="font-label-md text-obsidian">Poster</span>
+              </label>
+              <label class="mednex-radio-card border border-stone-300 p-4 text-center cursor-pointer hover:border-champagne transition-all flex flex-col items-center justify-center">
+                <input class="sr-only" name="category" type="radio" value="E-Poster"/>
+                <span class="font-label-md text-obsidian">E-Poster</span>
+              </label>
+              <label class="mednex-radio-card border border-stone-300 p-4 text-center cursor-pointer hover:border-champagne transition-all flex flex-col items-center justify-center col-span-2 md:col-span-1">
+                <input class="sr-only" name="category" type="radio" value="Young Researcher"/>
+                <span class="font-label-md text-obsidian">Young Researcher</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-label-sm text-stone-600 mb-2 uppercase">Online Delivery Format</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="mednex-radio-card border-2 border-champagne bg-silk-light p-4 flex items-center space-x-3 cursor-pointer">
+                <input checked="" class="text-champagne focus:ring-champagne" name="mode" type="radio" value="Live Virtual Stream"/>
+                <div>
+                  <span class="font-body-md font-bold block text-obsidian">Live Virtual Stream</span>
+                  <span class="font-label-sm text-stone-500">Real-Time Online Presentation &amp; Q&amp;A</span>
+                </div>
+              </label>
+              <label class="mednex-radio-card border border-stone-300 p-4 flex items-center space-x-3 cursor-pointer hover:border-champagne">
+                <input class="text-champagne focus:ring-champagne" name="mode" type="radio" value="Pre-Recorded + Live Q&A"/>
+                <div>
+                  <span class="font-body-md font-bold block text-obsidian">Pre-Recorded + Live Q&amp;A</span>
+                  <span class="font-label-sm text-stone-500">On-Demand Talk / Interactive E-Poster</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="abs-paper-title" class="block font-label-sm text-stone-600 mb-2 uppercase">Presentation / Paper Title *</label>
+            <input id="abs-paper-title" name="paper_title" required class="w-full bg-silk-light border border-outline-variant px-4 py-3 text-obsidian font-body-md rounded-none focus:border-champagne focus:ring-0" placeholder="e.g. Algorithmic Transparency in Deep Clinical Diagnostics: A Multi-Institutional Evaluation" type="text"/>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-stone-200"/>
+
+      <!-- Step 03 — Abstract Manuscript Upload -->
+      <div>
+        <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-stone-200">
+          <span class="font-label-md text-champagne">03</span>
+          <h2 class="font-headline-sm text-obsidian uppercase tracking-wider">Abstract Manuscript Upload</h2>
+        </div>
+        <div id="abstract-dropzone" tabindex="0" role="button" aria-label="Upload abstract manuscript file" class="border border-dashed border-champagne bg-silk-light p-6 sm:p-12 text-center cursor-pointer hover:bg-stone-50 transition-all flex flex-col items-center justify-center">
+          <input id="abstract-file-input" type="file" accept=".doc,.docx,.pdf" class="hidden"/>
+          <span class="material-symbols-outlined text-4xl text-champagne mb-3" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">description</span>
+          <p class="font-body-md text-obsidian mb-1">Drag and drop your abstract file here, or click to browse</p>
+          <p id="abstract-file-status" class="font-label-sm text-stone-500 uppercase tracking-widest mt-2">ACCEPTED FORMATS: .DOC, .DOCX, .PDF • MAX SIZE 10MB</p>
+          <button id="abstract-file-clear" type="button" class="hidden mt-3 px-3 py-1 border border-stone-300 text-xs font-mono text-stone-700 hover:border-obsidian">Remove File</button>
+        </div>
+      </div>
+
+      <!-- Footer Action Row -->
+      <div class="pt-6 border-t border-stone-200 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="font-label-md text-stone-500 uppercase tracking-wider flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-champagne" aria-hidden="true">verified</span>
+          <span>PEER REVIEW RESPONSE WITHIN 5 BUSINESS DAYS</span>
+        </div>
+        <div>
+          <button class="w-full md:w-auto px-8 py-4 bg-obsidian text-silk font-label-md hover:bg-champagne hover:text-obsidian transition-all duration-200 rounded-none uppercase tracking-widest font-bold" type="submit">
+            Submit Abstract for Review
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant text-on-surface-variant py-10">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full px-6 lg:px-12 max-w-[1440px] mx-auto gap-6 text-center md:text-left">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 border border-[#C6A35D] flex items-center justify-center text-[#E7C178] font-headline-md font-bold text-sm">M</div>
+      <span class="font-headline-md font-semibold text-primary text-base tracking-[0.14em]">MEDNEXCON</span>
+    </div>
+    <div class="font-label-sm text-on-surface-variant">
+      © 2026–2027 MEDNEXCON. All rights reserved.
+    </div>
+    <div class="flex flex-wrap justify-center gap-6">
+      <a class="font-label-sm hover:text-on-surface transition-all duration-200" href="#terms" data-info-modal="terms">Terms</a>
+      <a class="font-label-sm hover:text-on-surface transition-all duration-200" href="#privacy" data-info-modal="privacy">Privacy</a>
+      <a class="font-label-sm hover:text-on-surface transition-all duration-200" href="index.html#contact">Contact</a>
+      <a class="font-label-sm hover:text-on-surface transition-all duration-200" href="#support" data-info-modal="support">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

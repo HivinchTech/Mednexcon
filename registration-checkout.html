@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="description" content="Complete online delegate, speaker, student, or virtual exhibitor registration for MEDNEXCON 2027 100% online symposia."/>
+  <title>MEDNEXCON — Online Registration &amp; Checkout</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0D12'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23C6A35D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E7C178' font-family='Georgia,serif' font-size='36' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#2e3036",
+            "inverse-on-surface": "#2f3131",
+            "secondary-container": "#45474d",
+            "tertiary-fixed-dim": "#c8c6c2",
+            "primary": "#e7c178",
+            "background": "#090b10",
+            "on-error": "#690005",
+            "on-primary": "#402d00",
+            "surface-bright": "#37393a",
+            "surface-container": "#1e2020",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffdea2",
+            "secondary-fixed": "#e2e2e9",
+            "surface-container-high": "#282a2b",
+            "on-tertiary-fixed": "#1b1c19",
+            "on-secondary-container": "#b4b5bc",
+            "on-secondary-fixed-variant": "#45474d",
+            "on-primary-container": "#503900",
+            "secondary": "#c6c6cd",
+            "on-primary-fixed": "#261900",
+            "outline-variant": "#4d4639",
+            "on-primary-fixed-variant": "#5c4303",
+            "on-surface": "#e2e2e2",
+            "outline": "#998f80",
+            "surface-container-lowest": "#0c0f0f",
+            "primary-fixed-dim": "#e7c178",
+            "on-secondary-fixed": "#1a1b21",
+            "secondary-fixed-dim": "#c6c6cd",
+            "surface-container-low": "#1a1c1c",
+            "on-tertiary": "#30312e",
+            "inverse-surface": "#e2e2e2",
+            "surface-container-highest": "#333535",
+            "tertiary-container": "#a9a8a4",
+            "on-surface-variant": "#d1c5b4",
+            "surface-dim": "#090b10",
+            "tertiary-fixed": "#e4e2dd",
+            "on-background": "#e2e2e2",
+            "inverse-primary": "#765a1b",
+            "primary-container": "#c6a35d",
+            "tertiary": "#c8c6c2",
+            "error-container": "#93000a",
+            "surface-variant": "#333535",
+            "surface-tint": "#e7c178",
+            "on-tertiary-container": "#3d3d3a",
+            "on-tertiary-fixed-variant": "#474744",
+            "on-error-container": "#ffdad6",
+            "surface": "#090b10"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "6rem",
+            "space-lg": "3rem",
+            "space-md": "1.5rem",
+            "margin": "3rem",
+            "gutter": "2rem",
+            "space-sm": "1rem",
+            "space-xs": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["Cormorant Garamond", "Georgia", "serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "headline-sm": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-lg": ["Cormorant Garamond", "Georgia", "serif"],
+            "headline-md": ["Cormorant Garamond", "Georgia", "serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "mono": ["IBM Plex Mono", "monospace"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.16em", "fontWeight": "600" }],
+            "headline-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.14em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["13.5px", { "lineHeight": "21px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body data-page="checkout" class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Unified Sticky Obsidian Header -->
+<header class="sticky top-0 w-full z-50 bg-[#090B10]/95 backdrop-blur-md border-b border-[rgba(198,163,93,0.24)]">
+  <div class="flex justify-between items-center w-full px-6 lg:px-12 max-w-[1440px] mx-auto h-20">
+    <a class="flex items-center gap-3.5 shrink-0" href="index.html">
+      <div class="w-10 h-10 border border-[#C6A35D] flex items-center justify-center font-headline-md font-semibold text-[#E7C178] text-xl">M</div>
+      <span class="font-headline-md font-semibold text-[#E7C178] text-lg sm:text-xl tracking-[0.14em] whitespace-nowrap">MEDNEXCON</span>
+    </a>
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-label-md text-[11px] uppercase tracking-[0.08em]">
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html">Home</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="conferences.html">Conferences</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="ai-summit-2027.html">AI Summit 2027</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#keynotes">Keynotes</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#archive">Archive</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 shrink-0">
+      <a class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-[#C6A35D] text-[#E7C178] font-label-md text-[11px] uppercase tracking-[0.08em] hover:bg-[#C6A35D]/10 transition-all duration-200 whitespace-nowrap" href="abstract-submission.html">Submit Abstract</a>
+      <a class="hidden sm:inline-flex items-center justify-center px-5 py-2 bg-[#E7C178] text-[#0B0D12] font-label-md text-[11px] uppercase tracking-[0.08em] font-bold whitespace-nowrap" href="registration-checkout.html">Register</a>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-10 h-10 border border-[#4d4639] flex items-center justify-center text-[#E7C178]">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#090B10] border-t border-[rgba(198,163,93,0.25)] px-6 py-4 space-y-3">
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html">Home</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="conferences.html">Conferences</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="ai-summit-2027.html">AI Summit 2027</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#keynotes">Keynotes</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#archive">Archive</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#contact">Contact</a>
+    <div class="pt-2 border-t border-[#4d4639] flex gap-3">
+      <a class="flex-1 text-center py-2 border border-[#C6A35D] text-[#E7C178] font-label-md" href="abstract-submission.html">Submit Abstract</a>
+      <a class="flex-1 text-center py-2 bg-[#E7C178] text-[#0B0D12] font-label-md font-bold" href="registration-checkout.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<!-- Checkout Progress & Pricing Tier Bar -->
+<div class="w-full bg-[#121414] border-b border-outline-variant py-3 px-6 lg:px-12">
+  <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-label-sm text-on-surface-variant">
+      <a href="#section-details" class="text-primary font-bold">01 DETAILS</a>
+      <span class="opacity-50">→</span>
+      <a href="#section-category" class="hover:text-on-surface transition-colors">02 ONLINE PASS &amp; ARCHIVE</a>
+      <span class="opacity-50">→</span>
+      <a href="#section-payment" class="hover:text-on-surface transition-colors">03 PAYMENT</a>
+    </div>
+    <p class="font-label-sm text-primary tracking-widest uppercase">100% ONLINE SYMPOSIA • EARLY BIRD RATES ACTIVE UNTIL JAN 15, 2027</p>
+  </div>
+</div>
+
+<!-- Main Workspace -->
+<main class="w-full bg-[#F7F4ED] text-[#121414] py-8 sm:py-space-lg">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-space-lg items-start">
+    <!-- Left Column -->
+    <div class="lg:col-span-7 space-y-space-md">
+
+      <!-- Selected Symposium Banner -->
+      <section class="bg-[#090B10] text-[#F7F4ED] border border-[#C6A35D]/50 p-5 sm:p-space-md rounded-DEFAULT">
+        <label for="checkout-conference" class="block font-label-md text-[#e7c178] mb-2">SELECTED VIRTUAL SYMPOSIUM</label>
+        <select id="checkout-conference" class="w-full bg-[#1e2020] border border-[#4d4639] rounded-DEFAULT px-3 py-2.5 text-sm text-white focus:border-[#e7c178] focus:ring-0">
+          <option value="ai-summit-2027">AI &amp; Data Science Summit 2027 — 100% Online</option>
+          <option value="matnano-singapore-2027">MatNano Virtual Congress 2027 — 100% Online</option>
+          <option value="global-health-informatics-2027">Global Health Informatics — 100% Online</option>
+          <option value="cardiology-tokyo-2027">International Cardiology Forum — 100% Online</option>
+          <option value="dentistry-japan-2027">Global Dentistry &amp; Oral Science Summit — 100% Online</option>
+          <option value="advanced-robotics-2027">Advanced Robotics &amp; AI — 100% Online</option>
+          <option value="london-pharma-forum-2027">European Pharma &amp; Biologics Forum — 100% Online</option>
+          <option value="geneva-global-health-2027">Global Health &amp; Epidemiology Assembly — 100% Online</option>
+          <option value="dubai-environmental-2027">Climate &amp; Environmental Systems Symposium — 100% Online</option>
+          <option value="boston-biopharma-2027">Precision Medicine &amp; Pharma Congress — 100% Online</option>
+          <option value="munich-engineering-2027">Autonomous Systems Engineering Summit — 100% Online</option>
+          <option value="global-climate-virtual-2027">Global Earth Observation &amp; Carbon Forum — 100% Online</option>
+        </select>
+        <p id="checkout-conference-meta" class="mt-2 font-label-sm text-[#d1c5b4]">APR 8–10, 2027 • SGT (UTC+8) • 100% Online • Main Virtual Auditorium</p>
+      </section>
+
+      <!-- Section 01 — Participant Details -->
+      <section id="section-details" class="bg-white border border-[#998f80]/40 p-5 sm:p-space-md rounded-DEFAULT">
+        <div class="border-b border-[#998f80]/20 pb-4 mb-space-md">
+          <span class="font-label-md text-[#5c4303] block mb-1">01</span>
+          <h2 class="font-headline-sm text-2xl font-semibold text-[#121414]">Attendee Information</h2>
+        </div>
+        <form id="checkout-attendee-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="checkout-title" class="block font-label-md text-[#121414] mb-1">Title</label>
+            <select id="checkout-title" name="title" class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0">
+              <option value="Dr.">Dr.</option>
+              <option value="Prof.">Prof.</option>
+              <option value="Mr.">Mr.</option>
+              <option value="Ms.">Ms.</option>
+              <option value="Mx.">Mx.</option>
+            </select>
+          </div>
+          <div>
+            <label for="checkout-name" class="block font-label-md text-[#121414] mb-1">Full Name *</label>
+            <input id="checkout-name" name="full_name" required class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0" placeholder="Eleanor Vance" type="text"/>
+          </div>
+          <div>
+            <label for="checkout-email" class="block font-label-md text-[#121414] mb-1">Institutional Email *</label>
+            <input id="checkout-email" name="email" required class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0" placeholder="e.vance@oxford.ac.uk" type="email"/>
+          </div>
+          <div>
+            <label for="checkout-org" class="block font-label-md text-[#121414] mb-1">University / Organization *</label>
+            <input id="checkout-org" name="organization" required class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0" placeholder="University of Oxford" type="text"/>
+          </div>
+          <div>
+            <label for="checkout-country" class="block font-label-md text-[#121414] mb-1">Country / Timezone *</label>
+            <input id="checkout-country" name="country" required class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0" placeholder="United Kingdom (GMT)" type="text"/>
+          </div>
+          <div>
+            <label for="checkout-phone" class="block font-label-md text-[#121414] mb-1">Phone Number *</label>
+            <input id="checkout-phone" name="phone" required class="w-full bg-white border border-[#998f80] rounded-DEFAULT px-3 py-2 text-sm text-[#121414] focus:border-[#C6A35D] focus:ring-0" placeholder="+44 20 7946 0912" type="tel"/>
+          </div>
+        </form>
+      </section>
+
+      <!-- Section 02 — Virtual Registration Category -->
+      <section id="section-category" class="bg-white border border-[#998f80]/40 p-5 sm:p-space-md rounded-DEFAULT">
+        <div class="border-b border-[#998f80]/20 pb-4 mb-space-md flex flex-wrap justify-between items-end gap-3">
+          <div>
+            <span class="font-label-md text-[#5c4303] block mb-1">02</span>
+            <h2 class="font-headline-sm text-2xl font-semibold text-[#121414]">Online Registration Pass</h2>
+          </div>
+          <div class="flex items-center space-x-3 text-xs font-label-md">
+            <span class="text-[#121414]">QTY:</span>
+            <div class="flex items-center border border-[#998f80] rounded-DEFAULT overflow-hidden">
+              <button id="checkout-pass-dec" aria-label="Decrease pass quantity" class="px-2.5 py-1 bg-[#F7F5F0] hover:bg-[#998f80]/25 transition-colors" type="button">-</button>
+              <span id="checkout-pass-qty" class="px-3 py-1 font-bold">1</span>
+              <button id="checkout-pass-inc" aria-label="Increase pass quantity" class="px-2.5 py-1 bg-[#F7F5F0] hover:bg-[#998f80]/25 transition-colors" type="button">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border-2 border-[#C6A35D] bg-[#F7F5F0]/50 rounded-DEFAULT cursor-pointer relative">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input checked="" data-label="Virtual Speaker Pass" data-price="299" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Virtual Speaker Pass</div>
+                <div class="text-xs text-[#6e6558]">Live Keynote / Oral Slot • Q&amp;A • CPD Certificate</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$299</span>
+          </label>
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input data-label="Virtual Poster / E-Poster Pass" data-price="229" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Virtual Poster / E-Poster Pass</div>
+                <div class="text-xs text-[#6e6558]">Digital Exhibition Booth • Live Q&amp;A • 90-Day Replay</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$229</span>
+          </label>
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input data-label="Virtual Delegate / Listener Pass" data-price="199" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Virtual Delegate / Listener Pass</div>
+                <div class="text-xs text-[#6e6558]">All Live Streams • Breakout Rooms • CPD Transcript</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$199</span>
+          </label>
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input data-label="Student / Early-Career Virtual Pass" data-price="129" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Student / Early-Career Virtual Pass</div>
+                <div class="text-xs text-[#6e6558]">Full Online Access • Young Researcher Forum</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$129</span>
+          </label>
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input data-label="Institutional Group Bundle (5 Online Seats)" data-price="799" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Institutional Group Bundle (5 Seats)</div>
+                <div class="text-xs text-[#6e6558]">5 Transferable Online Seats • University / Lab Portal</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$799</span>
+          </label>
+          <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3 min-w-0">
+              <input data-label="Digital Sponsor & Virtual Exhibition Booth" data-price="1499" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <div>
+                <div class="font-semibold text-sm text-[#121414]">Digital Sponsor &amp; Virtual Exhibition Booth</div>
+                <div class="text-xs text-[#6e6558]">Branded Virtual Showcase • Live Lead Capture</div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$1,499</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 03 — Replay Archive & Team Seat Add-Ons -->
+      <section class="bg-white border border-[#998f80]/40 p-5 sm:p-space-md rounded-DEFAULT">
+        <div class="border-b border-[#998f80]/20 pb-4 mb-space-md">
+          <span class="font-label-md text-[#5c4303] block mb-1">03</span>
+          <h2 class="font-headline-sm text-2xl font-semibold text-[#121414]">Streaming Archive &amp; Team Add-Ons</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-space-md">
+          <label class="mednex-radio-card p-4 border-2 border-[#C6A35D] bg-[#F7F5F0]/50 rounded-DEFAULT cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-sm text-[#121414]">Standard Live + 90-Day Replay</span>
+              <input checked="" data-label="Standard Live + 90-Day Replay" data-price="0" class="text-[#C6A35D] focus:ring-0" name="vod_tier" type="radio"/>
+            </div>
+            <span class="font-mono text-xs text-[#6e6558]">Included ($0)</span>
+          </label>
+          <label class="mednex-radio-card p-4 border border-[#998f80]/40 bg-white rounded-DEFAULT cursor-pointer flex flex-col justify-between hover:border-[#998f80]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-sm text-[#121414]">All-2027 Annual VOD Archive Pass</span>
+              <input data-label="All-2027 Annual VOD Archive Pass" data-price="99" class="text-[#C6A35D] focus:ring-0" name="vod_tier" type="radio"/>
+            </div>
+            <span class="font-mono text-xs text-[#6e6558]">+$99 (12 Months Unlimited Replay)</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-[#998f80]/40 rounded-DEFAULT bg-[#F7F5F0]/30">
+          <div>
+            <div class="font-semibold text-sm text-[#121414]">Additional Team Stream Seat</div>
+            <div class="text-xs text-[#6e6558]">Add extra colleague stream &amp; CPD credentials</div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <span class="font-mono text-xs text-[#6e6558]">+$149</span>
+            <div class="flex items-center border border-[#998f80] rounded-DEFAULT overflow-hidden bg-white">
+              <button id="checkout-seat-dec" aria-label="Decrease additional seats" class="px-2.5 py-1 bg-[#F7F5F0] hover:bg-[#998f80]/25 transition-colors" type="button">-</button>
+              <span id="checkout-seat-qty" class="px-3 py-1 font-bold text-sm">0</span>
+              <button id="checkout-seat-inc" aria-label="Increase additional seats" class="px-2.5 py-1 bg-[#F7F5F0] hover:bg-[#998f80]/25 transition-colors" type="button">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column (Sticky Order Summary) -->
+    <div id="section-payment" class="lg:col-span-5 lg:sticky lg:top-28">
+      <div class="bg-[#090B10] border border-[#C6A35D] border-t-2 border-t-[#E7C178] p-5 sm:p-space-md rounded-DEFAULT text-[#F7F4ED] shadow-[0_28px_70px_-20px_rgba(9,11,16,0.45)]">
+        <div class="border-b border-[#4d4639] pb-4 mb-space-md flex justify-between items-center">
+          <span class="font-label-md text-[#e7c178] tracking-widest text-xs">ONLINE PASS SUMMARY • USD</span>
+          <span class="material-symbols-outlined text-[#e7c178]" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+        </div>
+
+        <div id="summary-line-items" class="space-y-4 mb-space-md font-body-sm">
+          <div class="flex justify-between items-start gap-3">
+            <div>
+              <span class="font-semibold text-white block">Virtual Speaker Pass</span>
+              <span class="text-xs text-[#d1c5b4]">Quantity: 1 × $299.00</span>
+            </div>
+            <span class="font-mono text-white shrink-0">$299.00</span>
+          </div>
+          <div class="flex justify-between items-start gap-3">
+            <div>
+              <span class="font-semibold text-white block">Standard Live + 90-Day Replay</span>
+              <span class="text-xs text-[#d1c5b4]">Digital Streaming &amp; VOD Archive</span>
+            </div>
+            <span class="font-mono text-white shrink-0">Included</span>
+          </div>
+        </div>
+
+        <div class="border-t border-[#4d4639] pt-4 mb-space-md">
+          <label for="checkout-promo-input" class="block font-label-md text-[#d1c5b4] mb-2 text-xs">PROMO CODE</label>
+          <div class="flex space-x-2">
+            <input id="checkout-promo-input" class="flex-1 min-w-0 bg-[#1e2020] border border-[#4d4639] rounded-DEFAULT px-3 py-2 text-xs text-white focus:border-[#e7c178] focus:ring-0" placeholder="MEDNEX10, EARLY15, or ACADEMIC20" type="text"/>
+            <button id="checkout-promo-btn" class="px-4 py-2 border border-[#e7c178] text-[#e7c178] hover:bg-[#e7c178] hover:text-[#0B0D12] transition-all duration-200 font-label-md text-xs rounded-DEFAULT shrink-0" type="button">Apply</button>
+          </div>
+          <p id="checkout-promo-feedback" class="hidden mt-2 text-xs"></p>
+        </div>
+
+        <div class="border-t border-[#e7c178] pt-4 mb-space-md flex justify-between items-center">
+          <span class="font-headline-sm text-lg font-bold text-white">Grand Total</span>
+          <span id="summary-grand-total" class="font-mono text-xl font-bold text-[#e7c178]">$299.00</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button id="checkout-pay-card" class="py-2.5 px-3 bg-[#1e2020] border border-[#e7c178] text-white font-label-md text-xs rounded-DEFAULT text-center transition-all" type="button">Pay Online (Card)</button>
+          <button id="checkout-pay-invoice" class="py-2.5 px-3 bg-[#121414] border border-[#4d4639] text-[#d1c5b4] font-label-md text-xs rounded-DEFAULT text-center hover:border-[#998f80] transition-all" type="button">Request Bank Invoice</button>
+        </div>
+
+        <div id="checkout-card-panel" class="mb-4 p-3 bg-[#121414] border border-[#4d4639] text-xs text-[#d1c5b4] space-y-2">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#e7c178]">Instant Virtual Portal Access</div>
+          <p>Immediate streaming link delivery, calendar invites, and automated digital CPD certificate eligibility.</p>
+        </div>
+
+        <div id="checkout-invoice-panel" class="hidden mb-4 p-3 bg-[#121414] border border-[#4d4639] text-xs text-[#d1c5b4] space-y-2">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#e7c178]">Proforma SWIFT / Wire Invoice (NET 14)</div>
+          <p>Generates an official proforma invoice for university finance departments and institutional purchase orders.</p>
+        </div>
+
+        <button id="checkout-complete-btn" class="w-full bg-[#C6A35D] text-[#0B0D12] font-bold py-3.5 px-4 rounded-DEFAULT hover:bg-[#ffdea2] transition-all duration-200 text-center font-label-md tracking-wider mb-3" type="button">
+          Complete Virtual Registration
+        </button>
+        <div class="text-center">
+          <span class="font-label-md text-[10px] text-[#998f80] tracking-wider uppercase">INSTANT STREAMING ACCESS &amp; CPD ELIGIBILITY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full px-6 lg:px-12 py-space-md max-w-[1440px] mx-auto gap-4 text-center md:text-left">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 border border-[#C6A35D] flex items-center justify-center font-headline-md font-bold text-[#E7C178] bg-surface-container-low text-sm">M</div>
+      <span class="font-headline-md font-semibold text-primary dark:text-primary text-base tracking-[0.14em]">MEDNEXCON</span>
+    </div>
+    <p class="font-label-sm text-on-surface-variant">© 2026–2027 MEDNEXCON. 100% Online Global Symposia.</p>
+    <div class="flex flex-wrap justify-center gap-6 font-label-sm text-on-surface-variant">
+      <a class="hover:text-on-surface transition-all duration-200" href="#terms" data-info-modal="terms">Terms</a>
+      <a class="hover:text-on-surface transition-all duration-200" href="#privacy" data-info-modal="privacy">Privacy</a>
+      <a class="hover:text-on-surface transition-all duration-200" href="index.html#contact">Contact</a>
+      <a class="hover:text-on-surface transition-all duration-200" href="#support" data-info-modal="support">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

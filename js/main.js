@@ -7,32 +7,6 @@
   // ---------------------------------------------------------------------------
   const CONFERENCES = [
     {
-      id: "ai-summit-2027",
-      title: "AI & Data Science Summit",
-      dates: "APR 8–10, 2027",
-      month: "April",
-      timezone: "SGT (UTC+8)",
-      domain: "Technology",
-      format: "Live Stream",
-      venue: "100% Online • Main Virtual Auditorium",
-      url: "ai-summit-2027.html",
-      summary:
-        "Exploring generative architectures, algorithmic governance, neural diagnostics, and scalable machine intelligence."
-    },
-    {
-      id: "matnano-singapore-2027",
-      title: "MatNano Virtual Congress 2027",
-      dates: "APR 12–13, 2027",
-      month: "April",
-      timezone: "SGT (UTC+8)",
-      domain: "Engineering",
-      format: "Live Stream",
-      venue: "100% Online • Engineering Track Hub",
-      url: "registration-checkout.html?conference=matnano-singapore-2027",
-      summary:
-        "Advanced nanomaterials for quantum computing substrates, energy harvesting membranes, and molecular engineering."
-    },
-    {
       id: "global-health-informatics-2027",
       title: "Global Health Informatics",
       dates: "APR 15–16, 2027",
@@ -70,19 +44,6 @@
       url: "registration-checkout.html?conference=dentistry-japan-2027",
       summary:
         "Bioceramic scaffolds in endodontics, AI-driven cephalometric diagnostics, and regenerative oral surgery."
-    },
-    {
-      id: "advanced-robotics-2027",
-      title: "Advanced Robotics & AI",
-      dates: "APR 28–29, 2027",
-      month: "April",
-      timezone: "JST (UTC+9)",
-      domain: "Engineering",
-      format: "Interactive Workshop",
-      venue: "100% Online • Simulation & Robotics Lab",
-      url: "registration-checkout.html?conference=advanced-robotics-2027",
-      summary:
-        "Cognitive robotic kinematics, human-robot collaborative environments, and autonomous tactile sensation arrays."
     },
     {
       id: "london-pharma-forum-2027",
@@ -135,19 +96,6 @@
       url: "registration-checkout.html?conference=boston-biopharma-2027",
       summary:
         "Targeted oncology biologics, AI-accelerated molecular docking, and pharmacogenomic trial stratification."
-    },
-    {
-      id: "munich-engineering-2027",
-      title: "Autonomous Systems Engineering Summit",
-      dates: "JUL 5–6, 2027",
-      month: "July",
-      timezone: "CEST (UTC+2)",
-      domain: "Engineering",
-      format: "On-Demand + Q&A",
-      venue: "100% Online • Global Digital Broadcast",
-      url: "registration-checkout.html?conference=munich-engineering-2027",
-      summary:
-        "Safety-critical control systems, industrial digital twins, and verified embedded architectures."
     },
     {
       id: "global-climate-virtual-2027",
@@ -1426,19 +1374,19 @@
     templateBtn?.addEventListener("click", (e) => {
       e.preventDefault();
       const blob = createDocxBlob("MEDNEXCON 2027 — ONLINE ABSTRACT TEMPLATE", [
-        "Target Virtual Symposium: AI & Data Science Summit 2027 (100% Online)",
+        "Target Virtual Symposium: Global Health Informatics 2027 (100% Online)",
         "Scientific Track: [Insert Track 01–06]",
         "Presentation Category: [Keynote / Oral / E-Poster / Young Researcher]",
         "",
         "PAPER TITLE: [Insert Full Manuscript Title Here]",
         "AUTHORS: [Presenting Author Name*], [Co-Author Name]",
         "AFFILIATION: [Department, Institution, Country]",
-        "CORRESPONDING EMAIL: [author@institution.edu] | ORCID: [0000-0000-0000-0000]",
+        "EMAIL: [name@example.com] | PHONE: [+country code number]",
         "",
         "1. BACKGROUND & OBJECTIVES: State the scientific context and core research hypothesis (max 100 words).",
-        "2. METHODOLOGY: Summarize experimental design, cohort size, or model architecture (max 120 words).",
-        "3. RESULTS: Report quantitative outcomes, confidence intervals, or benchmark gains (max 120 words).",
-        "4. CONCLUSION: Outline clinical, industrial, or policy significance (max 80 words).",
+        "2. METHODOLOGY: Summarize experimental design, cohort size, or study protocol (max 120 words).",
+        "3. RESULTS: Report quantitative outcomes, confidence intervals, or clinical findings (max 120 words).",
+        "4. CONCLUSION: Outline clinical, pharmaceutical, or environmental significance (max 80 words).",
         "",
         "KEYWORDS: [Keyword 1; Keyword 2; Keyword 3; Keyword 4]"
       ]);
@@ -1534,14 +1482,6 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
 
-      const orcidEl = document.getElementById("abs-orcid");
-      const orcidVal = orcidEl?.value.trim() || "";
-      if (orcidVal && !/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(orcidVal)) {
-        showToast("ORCID iD must follow 0000-0000-0000-0000 format.", "error");
-        orcidEl.focus();
-        return;
-      }
-
       if (!selectedFile) {
         showToast("Please attach your abstract manuscript (.DOC, .DOCX, or .PDF).", "error");
         dropzone?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1551,8 +1491,9 @@
       const authorTitle = document.getElementById("abs-title")?.value || "Dr.";
       const authorName = document.getElementById("abs-author-name")?.value.trim() || "";
       const authorEmail = document.getElementById("abs-email")?.value.trim() || "";
+      const authorPhone = document.getElementById("abs-phone")?.value.trim() || "";
       const institution = document.getElementById("abs-institution")?.value.trim() || "";
-      const conferenceLabel = confSelect?.options[confSelect.selectedIndex]?.text || "AI & Data Science Summit 2027 — 100% Online";
+      const conferenceLabel = confSelect?.options[confSelect.selectedIndex]?.text || "Global Health Informatics — 100% Online";
       const session = document.getElementById("abs-session")?.value || "";
       const category = document.querySelector('input[name="category"]:checked')?.value || "Oral Presentation";
       const mode = document.querySelector('input[name="mode"]:checked')?.value || "Live Virtual Stream";
@@ -1564,6 +1505,7 @@
         refId,
         author: `${authorTitle} ${authorName}`,
         email: authorEmail,
+        phone: authorPhone,
         institution,
         conference: conferenceLabel,
         session,
@@ -1583,6 +1525,7 @@
         bodyHtml: `
           <div class="bg-[#121414] border border-[#C6A35D]/50 p-4 space-y-2 text-xs">
             <div><span class="text-[#998f80] font-mono">PRESENTING AUTHOR:</span> <span class="text-white">${escapeHtml(authorTitle)} ${escapeHtml(authorName)} (${escapeHtml(institution)})</span></div>
+            <div><span class="text-[#998f80] font-mono">CONTACT:</span> <span class="text-white">${escapeHtml(authorEmail)}${authorPhone ? ` • ${escapeHtml(authorPhone)}` : ""}</span></div>
             <div><span class="text-[#998f80] font-mono">SYMPOSIUM:</span> <span class="text-white">${escapeHtml(conferenceLabel)}</span></div>
             <div><span class="text-[#998f80] font-mono">TRACK &amp; DELIVERY:</span> <span class="text-white">${escapeHtml(session)} • ${escapeHtml(category)} (${escapeHtml(mode)})</span></div>
             <div><span class="text-[#998f80] font-mono">MANUSCRIPT TITLE:</span> <span class="text-white">${escapeHtml(paperTitle)}</span></div>
@@ -1679,7 +1622,7 @@
       const vodRadio = document.querySelector('input[name="vod_tier"]:checked');
 
       const regLabel = regRadio?.getAttribute("data-label") || "Virtual Speaker Pass";
-      const regPrice = Number(regRadio?.getAttribute("data-price") || 299);
+      const regPrice = Number(regRadio?.getAttribute("data-price") || 149);
 
       const vodLabel = vodRadio?.getAttribute("data-label") || "Standard Live + 90-Day Replay";
       const vodPrice = Number(vodRadio?.getAttribute("data-price") || 0);
@@ -1836,7 +1779,7 @@
       const emailVal = document.getElementById("checkout-email")?.value.trim() || "";
       const orgVal = document.getElementById("checkout-org")?.value.trim() || "";
       const confName =
-        confSelect?.options[confSelect.selectedIndex]?.text || "AI & Data Science Summit 2027 — 100% Online";
+        confSelect?.options[confSelect.selectedIndex]?.text || "Global Health Informatics — 100% Online";
 
       const refId = "MEDNEX-REG-2027-" + Math.floor(1000 + Math.random() * 9000);
       const totalFormatted = formatMoney(summary.grandTotal);
@@ -1878,7 +1821,7 @@
           <p class="text-xs text-[#d1c5b4]">Your Virtual Auditorium Portal credentials, calendar invites, and CPD certificate eligibility record have been issued for <strong>${escapeHtml(emailVal)}</strong>.</p>
           <div class="pt-4 border-t border-[#4d4639] flex flex-wrap justify-between gap-3">
             <button type="button" onclick="window.print()" class="px-4 py-2 border border-[#4d4639] text-[#d1c5b4] hover:border-[#C6A35D] font-mono text-xs uppercase">Print Receipt</button>
-            <a href="ai-summit-2027.html#platform" class="px-5 py-2.5 bg-[#C6A35D] text-[#090B10] font-mono text-xs font-bold uppercase tracking-wider">Virtual Stream Guide →</a>
+            <a href="guidelines.html#delegate-guidelines" class="px-5 py-2.5 bg-[#C6A35D] text-[#090B10] font-mono text-xs font-bold uppercase tracking-wider">View Delegate Guidelines →</a>
           </div>
         `
       });

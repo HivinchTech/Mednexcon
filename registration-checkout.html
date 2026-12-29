@@ -118,10 +118,11 @@
       <div class="w-10 h-10 border border-[#C6A35D] flex items-center justify-center font-headline-md font-semibold text-[#E7C178] text-xl">M</div>
       <span class="font-headline-md font-semibold text-[#E7C178] text-lg sm:text-xl tracking-[0.14em] whitespace-nowrap">MEDNEXCON</span>
     </a>
-    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-label-md text-[11px] uppercase tracking-[0.08em]">
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 font-label-md text-[11px] uppercase tracking-[0.08em]">
       <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html">Home</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#about">About</a>
       <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="conferences.html">Conferences</a>
-      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="ai-summit-2027.html">AI Summit 2027</a>
+      <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="guidelines.html">Guidelines</a>
       <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#keynotes">Keynotes</a>
       <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#archive">Archive</a>
       <a class="text-[#d1c5b4] hover:text-[#E7C178] transition-colors duration-200 whitespace-nowrap" href="index.html#contact">Contact</a>
@@ -136,8 +137,9 @@
   </div>
   <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#090B10] border-t border-[rgba(198,163,93,0.25)] px-6 py-4 space-y-3">
     <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html">Home</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#about">About</a>
     <a class="block font-label-md text-[#d1c5b4] py-1.5" href="conferences.html">Conferences</a>
-    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="ai-summit-2027.html">AI Summit 2027</a>
+    <a class="block font-label-md text-[#d1c5b4] py-1.5" href="guidelines.html">Guidelines</a>
     <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#keynotes">Keynotes</a>
     <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#archive">Archive</a>
     <a class="block font-label-md text-[#d1c5b4] py-1.5" href="index.html#contact">Contact</a>
@@ -172,20 +174,16 @@
       <section class="bg-[#090B10] text-[#F7F4ED] border border-[#C6A35D]/50 p-5 sm:p-space-md rounded-DEFAULT">
         <label for="checkout-conference" class="block font-label-md text-[#e7c178] mb-2">SELECTED VIRTUAL SYMPOSIUM</label>
         <select id="checkout-conference" class="w-full bg-[#1e2020] border border-[#4d4639] rounded-DEFAULT px-3 py-2.5 text-sm text-white focus:border-[#e7c178] focus:ring-0">
-          <option value="ai-summit-2027">AI &amp; Data Science Summit 2027 — 100% Online</option>
-          <option value="matnano-singapore-2027">MatNano Virtual Congress 2027 — 100% Online</option>
           <option value="global-health-informatics-2027">Global Health Informatics — 100% Online</option>
           <option value="cardiology-tokyo-2027">International Cardiology Forum — 100% Online</option>
           <option value="dentistry-japan-2027">Global Dentistry &amp; Oral Science Summit — 100% Online</option>
-          <option value="advanced-robotics-2027">Advanced Robotics &amp; AI — 100% Online</option>
           <option value="london-pharma-forum-2027">European Pharma &amp; Biologics Forum — 100% Online</option>
           <option value="geneva-global-health-2027">Global Health &amp; Epidemiology Assembly — 100% Online</option>
           <option value="dubai-environmental-2027">Climate &amp; Environmental Systems Symposium — 100% Online</option>
           <option value="boston-biopharma-2027">Precision Medicine &amp; Pharma Congress — 100% Online</option>
-          <option value="munich-engineering-2027">Autonomous Systems Engineering Summit — 100% Online</option>
           <option value="global-climate-virtual-2027">Global Earth Observation &amp; Carbon Forum — 100% Online</option>
         </select>
-        <p id="checkout-conference-meta" class="mt-2 font-label-sm text-[#d1c5b4]">APR 8–10, 2027 • SGT (UTC+8) • 100% Online • Main Virtual Auditorium</p>
+        <p id="checkout-conference-meta" class="mt-2 font-label-sm text-[#d1c5b4]">APR 15–16, 2027 • UTC (Global) • 100% Online • Clinical Informatics Stream</p>
       </section>
 
       <!-- Section 01 — Participant Details -->
@@ -247,23 +245,23 @@
         <div class="space-y-3">
           <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border-2 border-[#C6A35D] bg-[#F7F5F0]/50 rounded-DEFAULT cursor-pointer relative">
             <div class="flex items-center space-x-3 min-w-0">
-              <input checked="" data-label="Virtual Speaker Pass" data-price="299" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <input checked="" data-label="Virtual Speaker Pass" data-price="149" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
               <div>
                 <div class="font-semibold text-sm text-[#121414]">Virtual Speaker Pass</div>
                 <div class="text-xs text-[#6e6558]">Live Keynote / Oral Slot • Q&amp;A • CPD Certificate</div>
               </div>
             </div>
-            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$299</span>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$149</span>
           </label>
           <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
             <div class="flex items-center space-x-3 min-w-0">
-              <input data-label="Virtual Poster / E-Poster Pass" data-price="229" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <input data-label="Virtual Poster / E-Poster Pass" data-price="159" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
               <div>
                 <div class="font-semibold text-sm text-[#121414]">Virtual Poster / E-Poster Pass</div>
                 <div class="text-xs text-[#6e6558]">Digital Exhibition Booth • Live Q&amp;A • 90-Day Replay</div>
               </div>
             </div>
-            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$229</span>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$159</span>
           </label>
           <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
             <div class="flex items-center space-x-3 min-w-0">
@@ -277,13 +275,13 @@
           </label>
           <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
             <div class="flex items-center space-x-3 min-w-0">
-              <input data-label="Student / Early-Career Virtual Pass" data-price="129" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
+              <input data-label="Student Oral Participation Pass" data-price="99" class="text-[#C6A35D] focus:ring-0 border-[#998f80] shrink-0" name="reg_category" type="radio"/>
               <div>
-                <div class="font-semibold text-sm text-[#121414]">Student / Early-Career Virtual Pass</div>
-                <div class="text-xs text-[#6e6558]">Full Online Access • Young Researcher Forum</div>
+                <div class="font-semibold text-sm text-[#121414]">Student Oral Participation Pass</div>
+                <div class="text-xs text-[#6e6558]">Student Oral Presentation Slot • Full Online Access • Young Researcher Forum</div>
               </div>
             </div>
-            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$129</span>
+            <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$99</span>
           </label>
           <label class="mednex-radio-card flex items-center justify-between gap-3 p-4 border border-[#998f80]/40 hover:border-[#998f80] bg-white rounded-DEFAULT cursor-pointer transition-colors">
             <div class="flex items-center space-x-3 min-w-0">
@@ -305,6 +303,9 @@
             </div>
             <span class="font-mono text-sm font-bold text-[#121414] shrink-0">$1,499</span>
           </label>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[#998f80]/20 flex justify-end">
+          <a href="guidelines.html#registration-guidelines" class="text-xs font-mono text-[#5c4303] hover:text-[#121414] underline underline-offset-4">View Registration Guidelines &amp; Fee Policy →</a>
         </div>
       </section>
 
@@ -360,9 +361,9 @@
           <div class="flex justify-between items-start gap-3">
             <div>
               <span class="font-semibold text-white block">Virtual Speaker Pass</span>
-              <span class="text-xs text-[#d1c5b4]">Quantity: 1 × $299.00</span>
+              <span class="text-xs text-[#d1c5b4]">Quantity: 1 × $149.00</span>
             </div>
-            <span class="font-mono text-white shrink-0">$299.00</span>
+            <span class="font-mono text-white shrink-0">$149.00</span>
           </div>
           <div class="flex justify-between items-start gap-3">
             <div>
@@ -384,7 +385,7 @@
 
         <div class="border-t border-[#e7c178] pt-4 mb-space-md flex justify-between items-center">
           <span class="font-headline-sm text-lg font-bold text-white">Grand Total</span>
-          <span id="summary-grand-total" class="font-mono text-xl font-bold text-[#e7c178]">$299.00</span>
+          <span id="summary-grand-total" class="font-mono text-xl font-bold text-[#e7c178]">$149.00</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2 mb-4">
@@ -422,6 +423,7 @@
     </div>
     <p class="font-label-sm text-on-surface-variant">© 2026–2027 MEDNEXCON. 100% Online Global Symposia.</p>
     <div class="flex flex-wrap justify-center gap-6 font-label-sm text-on-surface-variant">
+      <a class="hover:text-on-surface transition-all duration-200" href="guidelines.html">Guidelines</a>
       <a class="hover:text-on-surface transition-all duration-200" href="#terms" data-info-modal="terms">Terms</a>
       <a class="hover:text-on-surface transition-all duration-200" href="#privacy" data-info-modal="privacy">Privacy</a>
       <a class="hover:text-on-surface transition-all duration-200" href="index.html#contact">Contact</a>

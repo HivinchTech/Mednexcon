@@ -477,9 +477,9 @@
     const borderClass =
       variant === "error"
         ? "border-red-400/70 bg-[#2a121d]/85 backdrop-blur-xl text-red-100"
-        : "border-[#2dd4bf]/45 bg-[#041428]/80 backdrop-blur-xl text-[#f1f6fa]";
+        : "border-[#f5c842]/45 bg-[#09090b]/80 backdrop-blur-xl text-[#f6f6f3]";
     toast.className = `pointer-events-auto border ${borderClass} rounded-2xl px-4 py-3 shadow-2xl text-xs font-mono tracking-wide flex items-start gap-2 mednex-modal-panel`;
-    toast.innerHTML = `<span class="text-[#008b8b] font-bold">${variant === "error" ? "!" : "✓"}</span><span>${escapeHtml(message)}</span>`;
+    toast.innerHTML = `<span class="text-[#d4a017] font-bold">${variant === "error" ? "!" : "✓"}</span><span>${escapeHtml(message)}</span>`;
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = "0";
@@ -644,12 +644,12 @@
 <meta charset="utf-8"/>
 <title>${escapeHtml(match.title)} — 2027 Virtual Prospectus</title>
 <style>
-  body { font-family: Georgia, serif; background: #f1f6fa; color: #041428; margin: 0; padding: 48px; }
-  .sheet { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #008b8b; padding: 48px; }
-  .eyebrow { font-family: monospace; font-size: 11px; letter-spacing: 0.14em; color: #005e9c; text-transform: uppercase; }
+  body { font-family: Georgia, serif; background: #f6f6f3; color: #09090b; margin: 0; padding: 48px; }
+  .sheet { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #d4a017; padding: 48px; }
+  .eyebrow { font-family: monospace; font-size: 11px; letter-spacing: 0.14em; color: #8f6800; text-transform: uppercase; }
   h1 { font-size: 32px; margin: 12px 0; }
-  .meta { font-family: monospace; font-size: 12px; color: #334155; border-top: 1px solid #dce6f0; border-bottom: 1px solid #dce6f0; padding: 14px 0; margin: 20px 0; }
-  h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #dce6f0; padding-bottom: 6px; }
+  .meta { font-family: monospace; font-size: 12px; color: #34343a; border-top: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; padding: 14px 0; margin: 20px 0; }
+  h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e4e4e7; padding-bottom: 6px; }
   p, li { font-family: sans-serif; font-size: 14px; line-height: 1.65; color: #333; }
 </style>
 </head>
@@ -698,17 +698,17 @@
     root.setAttribute("aria-modal", "true");
 
     root.innerHTML = `
-      <div class="w-full ${maxWidth} mednex-modal-glass rounded-3xl text-[#f1f6fa] mednex-modal-panel max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="w-full ${maxWidth} mednex-modal-glass rounded-3xl text-[#f6f6f3] mednex-modal-panel max-h-[90vh] flex flex-col overflow-hidden">
         <div class="flex items-start justify-between gap-4 p-6 sm:p-7 border-b border-white/10">
           <div>
-            ${subtitle ? `<div class="font-label-sm uppercase tracking-[0.18em] text-[#008b8b] mb-1.5">${escapeHtml(subtitle)}</div>` : ""}
-            <h3 class="font-serif text-3xl font-semibold text-[#f1f6fa]">${escapeHtml(title)}</h3>
+            ${subtitle ? `<div class="font-label-sm uppercase tracking-[0.18em] text-[#d4a017] mb-1.5">${escapeHtml(subtitle)}</div>` : ""}
+            <h3 class="font-serif text-3xl font-semibold text-[#f6f6f3]">${escapeHtml(title)}</h3>
           </div>
-          <button type="button" data-modal-close aria-label="Close modal" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-[#c5d7e8] hover:border-[#008b8b] hover:text-[#008b8b] flex items-center justify-center transition-colors shrink-0">
+          <button type="button" data-modal-close aria-label="Close modal" class="w-9 h-9 rounded-full border border-white/15 bg-white/5 text-[#d4d4d8] hover:border-[#d4a017] hover:text-[#d4a017] flex items-center justify-center transition-colors shrink-0">
             <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
           </button>
         </div>
-        <div class="p-6 sm:p-7 overflow-y-auto space-y-4 text-sm leading-relaxed text-[#c5d7e8]">
+        <div class="p-6 sm:p-7 overflow-y-auto space-y-4 text-sm leading-relaxed text-[#d4d4d8]">
           ${bodyHtml}
         </div>
       </div>
@@ -773,6 +773,119 @@
           mobileBtn.setAttribute("aria-expanded", "false");
         }
       });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !mobileDrawer.classList.contains("hidden")) {
+          mobileDrawer.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Ultra-thin gold reading progress hairline
+    const progressBar = document.createElement("div");
+    progressBar.id = "mednex-scroll-progress";
+    progressBar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progressBar);
+
+    // Floating Back-to-Top button
+    const backToTop = document.createElement("button");
+    backToTop.id = "mednex-back-to-top";
+    backToTop.type = "button";
+    backToTop.setAttribute("aria-label", "Back to top");
+    backToTop.innerHTML = '<span class="material-symbols-outlined text-lg" aria-hidden="true">keyboard_arrow_up</span>';
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.body.appendChild(backToTop);
+
+    const syncScrollChrome = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+      backToTop.classList.toggle("is-visible", scrollTop > 420);
+    };
+    syncScrollChrome();
+    window.addEventListener("scroll", syncScrollChrome, { passive: true });
+    window.addEventListener("resize", syncScrollChrome, { passive: true });
+
+    // Gentle scroll-reveal animations for cards and sections
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const targets = Array.from(document.querySelectorAll(".mednex-card-luxury, .mednex-surface-soft"));
+      const revealTargets = targets.filter((el) => {
+        if (el.closest("#mednex-island-header") || el.classList.contains("hidden")) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top > window.innerHeight * 0.92;
+      });
+      revealTargets.forEach((el) => el.classList.add("mednex-reveal"));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealTargets.forEach((el) => observer.observe(el));
+    }
+
+    // Active Scroll-Spy for Dynamic Island (home) and Guidelines quick-jump bar
+    const pageKey = document.body.getAttribute("data-page");
+    if (pageKey === "home" && "IntersectionObserver" in window) {
+      const spySections = ["about", "keynotes", "archive", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = Array.from(document.querySelectorAll('#mednex-island-header nav a'));
+      const setActiveHref = (href) => {
+        navLinks.forEach((a) => {
+          const match = a.getAttribute("href") === href;
+          a.className = match
+            ? "px-3.5 py-1.5 rounded-full bg-[#f5c842]/15 text-[#f5c842] border border-[#f5c842]/30 font-semibold whitespace-nowrap transition-colors"
+            : "px-3 py-1.5 rounded-full text-[#f4f4f5] font-medium hover:bg-white/10 hover:text-[#f5c842] whitespace-nowrap transition-colors";
+        });
+      };
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length) {
+            setActiveHref(`#${visible[0].target.id}`);
+          } else if (window.scrollY < 320) {
+            setActiveHref("index.html");
+          }
+        },
+        { threshold: [0.2, 0.5], rootMargin: "-18% 0px -55% 0px" }
+      );
+      spySections.forEach((sec) => spyObserver.observe(sec));
+      window.addEventListener("scroll", () => {
+        if (window.scrollY < 260) setActiveHref("index.html");
+      }, { passive: true });
+    }
+
+    if (pageKey === "guidelines" && "IntersectionObserver" in window) {
+      const jumpLinks = Array.from(document.querySelectorAll('nav[aria-label="Guidelines sections"] a'));
+      const secs = jumpLinks
+        .map((a) => document.getElementById((a.getAttribute("href") || "").replace("#", "")))
+        .filter(Boolean);
+      const glObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (!visible.length) return;
+          const id = "#" + visible[0].target.id;
+          jumpLinks.forEach((a) => {
+            const active = a.getAttribute("href") === id;
+            a.className = active
+              ? "px-4 py-1.5 rounded-full bg-[#f5c842] text-[#09090b] font-bold transition-colors"
+              : "px-4 py-1.5 rounded-full bg-white/5 hover:bg-[#d4a017]/15 hover:text-[#f5c842] transition-colors";
+          });
+        },
+        { threshold: [0.15, 0.45], rootMargin: "-22% 0px -55% 0px" }
+      );
+      secs.forEach((s) => glObserver.observe(s));
     }
 
     document.querySelectorAll("[data-download-brochure]").forEach((btn) => {
@@ -794,8 +907,8 @@
           subtitle: entry.subtitle,
           bodyHtml: `
             <p class="text-[#e2e2e2]">${escapeHtml(entry.body)}</p>
-            <div class="pt-4 border-t border-[#163a63] flex justify-end">
-              <button type="button" data-modal-close class="px-5 py-2 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">Close</button>
+            <div class="pt-4 border-t border-[#2d2d34] flex justify-end">
+              <button type="button" data-modal-close class="px-5 py-2 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">Close</button>
             </div>
           `
         });
@@ -872,17 +985,17 @@
             title: detail.talk,
             subtitle: `${speaker} • ${detail.field}`,
             bodyHtml: `
-              <div class="bg-[#061b35] border border-[#163a63] p-4 flex items-center justify-between gap-4">
+              <div class="bg-[#101014] border border-[#2d2d34] p-4 flex items-center justify-between gap-4">
                 <div>
-                  <div class="font-semibold text-[#f1f6fa]">${escapeHtml(speaker)}</div>
-                  <div class="font-mono text-xs text-[#008b8b]">${escapeHtml(detail.institution)}</div>
+                  <div class="font-semibold text-[#f6f6f3]">${escapeHtml(speaker)}</div>
+                  <div class="font-mono text-xs text-[#d4a017]">${escapeHtml(detail.institution)}</div>
                 </div>
-                <span class="font-mono text-xs px-3 py-1 border border-[#163a63] text-[#c5d7e8]">${escapeHtml(detail.duration)}</span>
+                <span class="font-mono text-xs px-3 py-1 border border-[#2d2d34] text-[#d4d4d8]">${escapeHtml(detail.duration)}</span>
               </div>
               <p class="text-[#e2e2e2]">${escapeHtml(detail.synopsis)}</p>
-              <div class="pt-4 border-t border-[#163a63] flex flex-wrap justify-between items-center gap-3">
-                <a href="conferences.html" class="font-mono text-xs text-[#2dd4bf] hover:underline">Explore 2027 Online Symposia →</a>
-                <a href="registration-checkout.html" class="px-5 py-2.5 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">Get Online Archive Pass</a>
+              <div class="pt-4 border-t border-[#2d2d34] flex flex-wrap justify-between items-center gap-3">
+                <a href="conferences.html" class="font-mono text-xs text-[#f5c842] hover:underline">Explore 2027 Online Symposia →</a>
+                <a href="registration-checkout.html" class="px-5 py-2.5 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">Get Online Archive Pass</a>
               </div>
             `
           });
@@ -920,8 +1033,8 @@
       if (items.length === 0) {
         papersList.innerHTML = `
           <div class="p-10 text-center">
-            <p class="font-headline-sm text-[#002058] mb-2">No matching archival papers found</p>
-            <p class="font-body-sm text-[#334155]">Try another author name, DOI, institution, or clear your search query.</p>
+            <p class="font-headline-sm text-[#111114] mb-2">No matching archival papers found</p>
+            <p class="font-body-sm text-[#34343a]">Try another author name, DOI, institution, or clear your search query.</p>
           </div>
         `;
         return;
@@ -930,14 +1043,14 @@
       papersList.innerHTML = items
         .map(
           (paper) => `
-          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#f1f6fa]/50 transition-colors">
+          <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#f6f6f3]/50 transition-colors">
             <div class="space-y-1">
-              <span class="font-mono text-[11px] text-[#005e9c]">DOI: ${escapeHtml(paper.doi)}</span>
-              <h4 class="font-headline-sm text-[#002058]">${escapeHtml(paper.title)}</h4>
+              <span class="font-mono text-[11px] text-[#8f6800]">DOI: ${escapeHtml(paper.doi)}</span>
+              <h4 class="font-headline-sm text-[#111114]">${escapeHtml(paper.title)}</h4>
             </div>
             <div class="text-left md:text-right shrink-0">
-              <div class="font-body-sm font-medium text-[#002058]">${escapeHtml(paper.author)}</div>
-              <div class="font-label-sm text-[#334155]">${escapeHtml(paper.institution)}</div>
+              <div class="font-body-sm font-medium text-[#111114]">${escapeHtml(paper.author)}</div>
+              <div class="font-label-sm text-[#34343a]">${escapeHtml(paper.institution)}</div>
             </div>
           </div>
         `
@@ -959,11 +1072,11 @@
           trackLinks.forEach((el) => {
             const isSelected = el === link;
             el.classList.toggle("bg-white", isSelected);
-            el.classList.toggle("border-[#008b8b]/50", isSelected);
-            el.classList.toggle("text-[#002058]", isSelected);
+            el.classList.toggle("border-[#d4a017]/50", isSelected);
+            el.classList.toggle("text-[#111114]", isSelected);
             el.classList.toggle("font-medium", isSelected);
-            el.classList.toggle("shadow-[0_8px_24px_-14px_rgba(0,32,88,0.14)]", isSelected);
-            el.classList.toggle("text-[#334155]", !isSelected);
+            el.classList.toggle("shadow-[0_8px_24px_-14px_rgba(9,9,11,0.14)]", isSelected);
+            el.classList.toggle("text-[#34343a]", !isSelected);
             el.classList.toggle("border-transparent", !isSelected);
           });
           renderArchive();
@@ -982,7 +1095,7 @@
 
         closeModal();
         const root = document.createElement("div");
-        root.className = "fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:justify-end p-4 sm:p-6 bg-[#021024]/50 backdrop-blur-sm mednex-modal-backdrop";
+        root.className = "fixed inset-0 z-[80] flex items-end sm:items-center justify-center sm:justify-end p-4 sm:p-6 bg-[#070709]/50 backdrop-blur-sm mednex-modal-backdrop";
         root.setAttribute("role", "dialog");
         root.setAttribute("aria-modal", "true");
         root.setAttribute("aria-label", "MEDNEXCON Virtual Concierge Chat");
@@ -994,11 +1107,11 @@
               <div class="flex items-center gap-3 min-w-0">
                 <div class="relative w-10 h-10 rounded-full bg-white p-1 shrink-0 shadow-sm">
                   <img src="images/Mednexcon%20Fevicon.png" alt="MEDNEXCON" class="w-full h-full object-contain rounded-full"/>
-                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#2dd4bf] border-2 border-[#002058] mednex-pulse-dot" aria-hidden="true"></span>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#f5c842] border-2 border-[#111114] mednex-pulse-dot" aria-hidden="true"></span>
                 </div>
                 <div class="min-w-0">
                   <h3 class="font-serif text-xl font-semibold text-white leading-tight truncate">MEDNEXCON Concierge</h3>
-                  <p class="text-[11px] text-[#ccf2f4] font-medium">Online Secretariat • Instant Help</p>
+                  <p class="text-[11px] text-[#fef3c7] font-medium">Online Secretariat • Instant Help</p>
                 </div>
               </div>
               <button type="button" data-modal-close aria-label="Close chat" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0">
@@ -1007,26 +1120,26 @@
             </div>
 
             <!-- Conversation Body -->
-            <div id="mednex-chat-log" class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 bg-gradient-to-b from-[#eef5fb] to-[#f8fbfd] min-h-[210px] max-h-[340px]">
-              <div class="bg-white border border-[#002058]/[0.07] rounded-2xl rounded-tl-sm p-3.5 text-[13px] leading-relaxed text-[#002058] shadow-sm mr-6">
-                <span class="text-[#007788] font-mono text-[10px] font-bold uppercase tracking-wider block mb-1">MEDNEXCON Secretariat</span>
+            <div id="mednex-chat-log" class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 bg-gradient-to-b from-[#f5f4f0] to-[#fafaf8] min-h-[210px] max-h-[340px]">
+              <div class="bg-white border border-[#111114]/[0.07] rounded-2xl rounded-tl-sm p-3.5 text-[13px] leading-relaxed text-[#111114] shadow-sm mr-6">
+                <span class="text-[#8f6800] font-mono text-[10px] font-bold uppercase tracking-wider block mb-1">MEDNEXCON Secretariat</span>
                 Welcome to MEDNEXCON. All 2027 symposia take place <strong>100% online</strong> with live streaming and 90-day replay. How can we help you today?
               </div>
             </div>
 
             <!-- Quick Reply Chips -->
-            <div class="px-4 pt-3 pb-2 bg-white/85 border-t border-[#002058]/[0.06] flex flex-wrap gap-1.5">
-              <button type="button" data-chat-q="Are all conferences 100% online?" class="px-3 py-1.5 rounded-full bg-[#eef5fb] border border-[#005e9c]/20 hover:bg-[#008b8b] hover:text-white hover:border-[#008b8b] text-[11px] font-medium text-[#002058] transition-all">Online Format</button>
-              <button type="button" data-chat-q="How do I access the live stream?" class="px-3 py-1.5 rounded-full bg-[#eef5fb] border border-[#005e9c]/20 hover:bg-[#008b8b] hover:text-white hover:border-[#008b8b] text-[11px] font-medium text-[#002058] transition-all">Stream Access</button>
-              <button type="button" data-chat-q="What registration promo codes are active?" class="px-3 py-1.5 rounded-full bg-[#eef5fb] border border-[#005e9c]/20 hover:bg-[#008b8b] hover:text-white hover:border-[#008b8b] text-[11px] font-medium text-[#002058] transition-all">Promo Codes</button>
-              <button type="button" data-chat-q="How do I submit an abstract?" class="px-3 py-1.5 rounded-full bg-[#eef5fb] border border-[#005e9c]/20 hover:bg-[#008b8b] hover:text-white hover:border-[#008b8b] text-[11px] font-medium text-[#002058] transition-all">Abstracts</button>
+            <div class="px-4 pt-3 pb-2 bg-white/85 border-t border-[#111114]/[0.06] flex flex-wrap gap-1.5">
+              <button type="button" data-chat-q="Are all conferences 100% online?" class="px-3 py-1.5 rounded-full bg-[#f5f4f0] border border-[#8f6800]/20 hover:bg-[#f5c842] hover:text-[#09090b] hover:border-[#d4a017] text-[11px] font-medium text-[#111114] transition-all">Online Format</button>
+              <button type="button" data-chat-q="How do I access the live stream?" class="px-3 py-1.5 rounded-full bg-[#f5f4f0] border border-[#8f6800]/20 hover:bg-[#f5c842] hover:text-[#09090b] hover:border-[#d4a017] text-[11px] font-medium text-[#111114] transition-all">Stream Access</button>
+              <button type="button" data-chat-q="What registration promo codes are active?" class="px-3 py-1.5 rounded-full bg-[#f5f4f0] border border-[#8f6800]/20 hover:bg-[#f5c842] hover:text-[#09090b] hover:border-[#d4a017] text-[11px] font-medium text-[#111114] transition-all">Promo Codes</button>
+              <button type="button" data-chat-q="How do I submit an abstract?" class="px-3 py-1.5 rounded-full bg-[#f5f4f0] border border-[#8f6800]/20 hover:bg-[#f5c842] hover:text-[#09090b] hover:border-[#d4a017] text-[11px] font-medium text-[#111114] transition-all">Abstracts</button>
             </div>
 
             <!-- Input Composer -->
-            <form id="mednex-chat-form" class="p-3.5 bg-white flex items-center gap-2 border-t border-[#002058]/[0.06]">
+            <form id="mednex-chat-form" class="p-3.5 bg-white flex items-center gap-2 border-t border-[#111114]/[0.06]">
               <label for="mednex-chat-input" class="sr-only">Type your question</label>
-              <input id="mednex-chat-input" type="text" placeholder="Ask about live streams, CPD, or fees..." class="flex-1 min-w-0 bg-[#f1f6fa] border border-[#002058]/10 rounded-full px-4 py-2.5 text-[13px] text-[#002058] placeholder:text-[#64748b] focus:border-[#008b8b] focus:bg-white focus:outline-none"/>
-              <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-[#062147] hover:bg-[#0d8a8a] text-white flex items-center justify-center shadow-sm transition-colors shrink-0">
+              <input id="mednex-chat-input" type="text" placeholder="Ask about live streams, CPD, or fees..." class="flex-1 min-w-0 bg-[#f6f6f3] border border-[#111114]/10 rounded-full px-4 py-2.5 text-[13px] text-[#111114] placeholder:text-[#71717a] focus:border-[#d4a017] focus:bg-white focus:outline-none"/>
+              <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-[#111114] hover:bg-[#d4a017] text-[#09090b] flex items-center justify-center shadow-sm transition-colors shrink-0">
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">send</span>
               </button>
             </form>
@@ -1053,29 +1166,29 @@
             return 'Yes — every MEDNEXCON symposium is <strong>100% online</strong>. No travel is required; all keynotes, panels, and E-Posters stream live with 90-day replay.';
           }
           if (lower.includes("stream") || lower.includes("access") || lower.includes("link")) {
-            return 'After completing <a href="registration-checkout.html" class="text-[#005e9c] font-semibold underline hover:text-[#008b8b]">Virtual Registration</a>, you receive your portal access link and calendar invites for your timezone.';
+            return 'After completing <a href="registration-checkout.html" class="text-[#8f6800] font-semibold underline hover:text-[#d4a017]">Virtual Registration</a>, you receive your portal access link and calendar invites for your timezone.';
           }
           if (lower.includes("promo") || lower.includes("discount") || lower.includes("code") || lower.includes("fee") || lower.includes("price")) {
-            return 'Current passes start at <strong>$99</strong> (Student Oral), <strong>$149</strong> (Speaker), <strong>$159</strong> (E-Poster), and <strong>$199</strong> (Delegate). Apply <strong>MEDNEX10</strong> or <strong>ACADEMIC20</strong> at <a href="registration-checkout.html" class="text-[#005e9c] font-semibold underline hover:text-[#008b8b]">Checkout</a>.';
+            return 'Current passes start at <strong>$99</strong> (Student Oral), <strong>$149</strong> (Speaker), <strong>$159</strong> (E-Poster), and <strong>$199</strong> (Delegate). Apply <strong>MEDNEX10</strong> or <strong>ACADEMIC20</strong> at <a href="registration-checkout.html" class="text-[#8f6800] font-semibold underline hover:text-[#d4a017]">Checkout</a>.';
           }
           if (lower.includes("abstract") || lower.includes("submit") || lower.includes("paper")) {
-            return 'Submit manuscripts (.DOC, .DOCX, .PDF up to 10 MB) on our <a href="abstract-submission.html" class="text-[#005e9c] font-semibold underline hover:text-[#008b8b]">Abstract Submission Portal</a>. Peer review takes 5 business days.';
+            return 'Submit manuscripts (.DOC, .DOCX, .PDF up to 10 MB) on our <a href="abstract-submission.html" class="text-[#8f6800] font-semibold underline hover:text-[#d4a017]">Abstract Submission Portal</a>. Peer review takes 5 business days.';
           }
           if (lower.includes("guideline") || lower.includes("poster") || lower.includes("speaker")) {
-            return 'Read all speaker, E-poster, delegate, student, and registration policies on our <a href="guidelines.html" class="text-[#005e9c] font-semibold underline hover:text-[#008b8b]">Guidelines Page</a>.';
+            return 'Read all speaker, E-poster, delegate, student, and registration policies on our <a href="guidelines.html" class="text-[#8f6800] font-semibold underline hover:text-[#d4a017]">Guidelines Page</a>.';
           }
-          return 'Our Secretariat is available at <a href="mailto:contact@mednexcon.com" class="text-[#005e9c] font-semibold underline">contact@mednexcon.com</a>. Browse upcoming events in our <a href="conferences.html" class="text-[#005e9c] font-semibold underline hover:text-[#008b8b]">Online Directory</a>.';
+          return 'Our Secretariat is available at <a href="mailto:contact@mednexcon.com" class="text-[#8f6800] font-semibold underline">contact@mednexcon.com</a>. Browse upcoming events in our <a href="conferences.html" class="text-[#8f6800] font-semibold underline hover:text-[#d4a017]">Online Directory</a>.';
         };
 
         const appendTurn = (question) => {
           if (!question.trim()) return;
           log.insertAdjacentHTML(
             "beforeend",
-            `<div class="bg-[#0066a4] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-[13px] leading-relaxed ml-10 shadow-sm"><span class="text-[#dbeafe] font-mono text-[10px] uppercase tracking-wider block mb-0.5">You</span>${escapeHtml(question)}</div>`
+            `<div class="bg-[#111114] text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-[13px] leading-relaxed ml-10 shadow-sm"><span class="text-[#f5c842] font-mono text-[10px] uppercase tracking-wider block mb-0.5">You</span>${escapeHtml(question)}</div>`
           );
           log.insertAdjacentHTML(
             "beforeend",
-            `<div class="bg-white border border-[#002058]/[0.07] rounded-2xl rounded-tl-sm p-3.5 text-[13px] leading-relaxed text-[#002058] shadow-sm mr-6"><span class="text-[#007788] font-mono text-[10px] font-bold uppercase tracking-wider block mb-1">MEDNEXCON Secretariat</span>${replyFor(question)}</div>`
+            `<div class="bg-white border border-[#111114]/[0.07] rounded-2xl rounded-tl-sm p-3.5 text-[13px] leading-relaxed text-[#111114] shadow-sm mr-6"><span class="text-[#8f6800] font-mono text-[10px] font-bold uppercase tracking-wider block mb-1">MEDNEXCON Secretariat</span>${replyFor(question)}</div>`
           );
           log.scrollTop = log.scrollHeight;
         };
@@ -1213,28 +1326,28 @@
           bodyHtml: `
             <form id="dir-portal-form" class="space-y-4">
               <div>
-                <label for="portal-email" class="block font-mono text-[11px] uppercase text-[#c5d7e8] mb-1">Institutional Email</label>
-                <input id="portal-email" required type="email" placeholder="researcher@institution.edu" class="w-full bg-[#061b35] border border-[#163a63] px-3 py-2.5 text-sm text-white focus:border-[#008b8b] focus:outline-none"/>
+                <label for="portal-email" class="block font-mono text-[11px] uppercase text-[#d4d4d8] mb-1">Institutional Email</label>
+                <input id="portal-email" required type="email" placeholder="researcher@institution.edu" class="w-full bg-[#101014] border border-[#2d2d34] px-3 py-2.5 text-sm text-white focus:border-[#d4a017] focus:outline-none"/>
               </div>
               <div>
-                <label for="portal-ref" class="block font-mono text-[11px] uppercase text-[#c5d7e8] mb-1">Access / Reference ID (Optional)</label>
-                <input id="portal-ref" type="text" placeholder="e.g. MEDNEX-REG-2027-1042" class="w-full bg-[#061b35] border border-[#163a63] px-3 py-2.5 text-sm text-white focus:border-[#008b8b] focus:outline-none"/>
+                <label for="portal-ref" class="block font-mono text-[11px] uppercase text-[#d4d4d8] mb-1">Access / Reference ID (Optional)</label>
+                <input id="portal-ref" type="text" placeholder="e.g. MEDNEX-REG-2027-1042" class="w-full bg-[#101014] border border-[#2d2d34] px-3 py-2.5 text-sm text-white focus:border-[#d4a017] focus:outline-none"/>
               </div>
-              <button type="submit" class="w-full py-2.5 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">Enter Virtual Portal</button>
+              <button type="submit" class="w-full py-2.5 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">Enter Virtual Portal</button>
             </form>
-            <div id="portal-lookup-result" class="pt-4 border-t border-[#163a63] text-xs space-y-2">
-              <div class="font-mono text-[#008b8b] uppercase">Local Session Records (${savedRegs.length} Online Passes • ${savedAbs.length} Abstracts)</div>
+            <div id="portal-lookup-result" class="pt-4 border-t border-[#2d2d34] text-xs space-y-2">
+              <div class="font-mono text-[#d4a017] uppercase">Local Session Records (${savedRegs.length} Online Passes • ${savedAbs.length} Abstracts)</div>
               ${
                 savedRegs.length + savedAbs.length === 0
-                  ? '<p class="text-[#9ec5e6]">No local submissions recorded in this browser yet. Submit an abstract or complete an online registration to access stream passes here.</p>'
+                  ? '<p class="text-[#d4d4d8]">No local submissions recorded in this browser yet. Submit an abstract or complete an online registration to access stream passes here.</p>'
                   : [
                       ...savedRegs.map(
                         (r) =>
-                          `<div class="p-2.5 bg-[#061b35] border border-[#163a63] flex justify-between"><span>${escapeHtml(r.refId)} — ${escapeHtml(r.conference)}</span><span class="text-[#008b8b]">${escapeHtml(r.totalFormatted)}</span></div>`
+                          `<div class="p-2.5 bg-[#101014] border border-[#2d2d34] flex justify-between"><span>${escapeHtml(r.refId)} — ${escapeHtml(r.conference)}</span><span class="text-[#d4a017]">${escapeHtml(r.totalFormatted)}</span></div>`
                       ),
                       ...savedAbs.map(
                         (a) =>
-                          `<div class="p-2.5 bg-[#061b35] border border-[#163a63] flex justify-between"><span>${escapeHtml(a.refId)} — ${escapeHtml(a.title)}</span><span class="text-[#008b8b]">Under Review</span></div>`
+                          `<div class="p-2.5 bg-[#101014] border border-[#2d2d34] flex justify-between"><span>${escapeHtml(a.refId)} — ${escapeHtml(a.title)}</span><span class="text-[#d4a017]">Under Review</span></div>`
                       )
                     ].join("")
               }
@@ -1271,22 +1384,22 @@
           speakerTabs.forEach((btn) => {
             const active = btn === tab;
             btn.className = active
-              ? "px-4 py-2 border border-[#008b8b] bg-[#061b35] text-[#008b8b] font-label-md"
-              : "px-4 py-2 border border-[#163a63] text-[#061b35] font-label-md hover:border-[#008b8b] transition-all";
+              ? "px-4 py-2 border border-[#d4a017] bg-[#101014] text-[#d4a017] font-label-md"
+              : "px-4 py-2 border border-[#2d2d34] text-[#101014] font-label-md hover:border-[#d4a017] transition-all";
           });
 
           speakersGrid.innerHTML = list
             .map((sp) => {
               const avatar = sp.image
-                ? `<div class="w-full h-64 mb-space-md bg-cover bg-center border border-[#163a63]/20" role="img" aria-label="${escapeHtml(sp.name)}" style="background-image: url('${escapeHtml(sp.image)}')"></div>`
-                : `<div class="w-full h-64 mb-space-md bg-[#041428] border border-[#008b8b]/40 flex flex-col items-center justify-center"><span class="font-headline-xl text-[#008b8b]">${escapeHtml(sp.initials)}</span><span class="font-label-sm text-[#c5d7e8] mt-2 uppercase">Virtual Faculty Fellow</span></div>`;
+                ? `<div class="w-full h-64 mb-space-md bg-cover bg-center border border-[#2d2d34]/20" role="img" aria-label="${escapeHtml(sp.name)}" style="background-image: url('${escapeHtml(sp.image)}')"></div>`
+                : `<div class="w-full h-64 mb-space-md bg-[#09090b] border border-[#d4a017]/40 flex flex-col items-center justify-center"><span class="font-headline-xl text-[#d4a017]">${escapeHtml(sp.initials)}</span><span class="font-label-sm text-[#d4d4d8] mt-2 uppercase">Virtual Faculty Fellow</span></div>`;
               return `
-                <div class="bg-[#FFFFFF] border border-[#163a63]/20 p-space-md flex flex-col justify-between">
+                <div class="bg-[#FFFFFF] border border-[#2d2d34]/20 p-space-md flex flex-col justify-between">
                   <div>
                     ${avatar}
-                    <h3 class="font-headline-sm text-[#061b35] mb-1">${escapeHtml(sp.name)}</h3>
-                    <p class="font-label-md text-[#005e9c] mb-space-sm">${escapeHtml(sp.affil)}</p>
-                    <p class="font-body-sm text-[#334155]">${escapeHtml(sp.bio)}</p>
+                    <h3 class="font-headline-sm text-[#101014] mb-1">${escapeHtml(sp.name)}</h3>
+                    <p class="font-label-md text-[#8f6800] mb-space-sm">${escapeHtml(sp.affil)}</p>
+                    <p class="font-body-sm text-[#34343a]">${escapeHtml(sp.bio)}</p>
                   </div>
                 </div>
               `;
@@ -1304,11 +1417,11 @@
         programBody.innerHTML = rows
           .map(
             (r) => `
-            <tr class="border-b border-[#163a63]/20">
-              <td class="py-4 pr-4 font-mono text-xs text-[#005e9c] whitespace-nowrap">${escapeHtml(r.time)}</td>
-              <td class="py-4 pr-4 font-body-md font-medium text-[#061b35]">${escapeHtml(r.session)}</td>
-              <td class="py-4 pr-4 font-label-sm text-[#334155]">${escapeHtml(r.track)}</td>
-              <td class="py-4 font-body-sm text-[#061b35]">${escapeHtml(r.speaker)}</td>
+            <tr class="border-b border-[#2d2d34]/20">
+              <td class="py-4 pr-4 font-mono text-xs text-[#8f6800] whitespace-nowrap">${escapeHtml(r.time)}</td>
+              <td class="py-4 pr-4 font-body-md font-medium text-[#101014]">${escapeHtml(r.session)}</td>
+              <td class="py-4 pr-4 font-label-sm text-[#34343a]">${escapeHtml(r.track)}</td>
+              <td class="py-4 font-body-sm text-[#101014]">${escapeHtml(r.speaker)}</td>
             </tr>
           `
           )
@@ -1321,8 +1434,8 @@
           programTabs.forEach((btn) => {
             const active = btn === tab;
             btn.className = active
-              ? "px-4 py-2 border border-[#008b8b] bg-[#061b35] text-[#008b8b] font-label-md"
-              : "px-4 py-2 border border-[#163a63] text-[#061b35] font-label-md hover:border-[#008b8b] transition-all";
+              ? "px-4 py-2 border border-[#d4a017] bg-[#101014] text-[#d4a017] font-label-md"
+              : "px-4 py-2 border border-[#2d2d34] text-[#101014] font-label-md hover:border-[#d4a017] transition-all";
           });
           renderDay(day);
         });
@@ -1355,25 +1468,25 @@
         subtitle: "100% ONLINE BROADCAST SPECIFICATIONS",
         maxWidth: "max-w-lg",
         bodyHtml: `
-          <div class="bg-[#061b35] border border-[#163a63] p-4 space-y-2 text-xs">
-            <div><span class="text-[#2dd4bf] font-mono">PLATFORM:</span> Browser-based HD WebRTC / HLS (Chrome, Edge, Safari, Firefox — no install required)</div>
-            <div><span class="text-[#2dd4bf] font-mono">BANDWIDTH:</span> Minimum 5 Mbps stable connection recommended for live Q&amp;A</div>
-            <div><span class="text-[#2dd4bf] font-mono">REPLAY ACCESS:</span> All sessions archived in HD within 2 hours of broadcast for 90 days</div>
+          <div class="bg-[#101014] border border-[#2d2d34] p-4 space-y-2 text-xs">
+            <div><span class="text-[#f5c842] font-mono">PLATFORM:</span> Browser-based HD WebRTC / HLS (Chrome, Edge, Safari, Firefox — no install required)</div>
+            <div><span class="text-[#f5c842] font-mono">BANDWIDTH:</span> Minimum 5 Mbps stable connection recommended for live Q&amp;A</div>
+            <div><span class="text-[#f5c842] font-mono">REPLAY ACCESS:</span> All sessions archived in HD within 2 hours of broadcast for 90 days</div>
           </div>
           <form id="tech-check-form" class="space-y-4">
             <div>
-              <label for="tech-email" class="block font-mono text-[11px] uppercase text-[#c5d7e8] mb-1">Registered Delegate / Presenter Email</label>
-              <input id="tech-email" required type="email" placeholder="delegate@institution.edu" class="w-full bg-[#061b35] border border-[#163a63] px-3 py-2.5 text-sm text-white focus:border-[#008b8b] focus:outline-none"/>
+              <label for="tech-email" class="block font-mono text-[11px] uppercase text-[#d4d4d8] mb-1">Registered Delegate / Presenter Email</label>
+              <input id="tech-email" required type="email" placeholder="delegate@institution.edu" class="w-full bg-[#101014] border border-[#2d2d34] px-3 py-2.5 text-sm text-white focus:border-[#d4a017] focus:outline-none"/>
             </div>
             <div>
-              <label for="tech-role" class="block font-mono text-[11px] uppercase text-[#c5d7e8] mb-1">Session Role</label>
-              <select id="tech-role" class="mednex-select-dark w-full bg-[#061b35] border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white focus:border-[#2dd4bf] focus:outline-none">
+              <label for="tech-role" class="block font-mono text-[11px] uppercase text-[#d4d4d8] mb-1">Session Role</label>
+              <select id="tech-role" class="mednex-select-dark w-full bg-[#101014] border border-white/20 rounded-xl px-3 py-2.5 text-sm text-white focus:border-[#f5c842] focus:outline-none">
                 <option value="Live Oral / Keynote Presenter">Live Oral / Keynote Presenter (AV Sound-Check)</option>
                 <option value="E-Poster Presenter">E-Poster Presenter (Booth Upload Guide)</option>
                 <option value="Virtual Attendee">Virtual Attendee (Calendar &amp; Stream Test)</option>
               </select>
             </div>
-            <button type="submit" class="w-full py-3 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">Send Stream Test &amp; Calendar Invite</button>
+            <button type="submit" class="w-full py-3 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">Send Stream Test &amp; Calendar Invite</button>
           </form>
         `,
         onMount: (root) => {
@@ -1435,10 +1548,10 @@
       radios.forEach((r) => {
         const label = r.closest("label");
         if (!label) return;
-        label.classList.toggle("border-[#008b8b]", r.checked);
-        label.classList.toggle("bg-[#008b8b]/[0.07]", r.checked);
-        label.classList.toggle("shadow-[0_6px_20px_-12px_rgba(0,139,139,0.45)]", r.checked);
-        label.classList.toggle("border-[#dce6f0]", !r.checked);
+        label.classList.toggle("border-[#d4a017]", r.checked);
+        label.classList.toggle("bg-[#d4a017]/[0.07]", r.checked);
+        label.classList.toggle("shadow-[0_6px_20px_-12px_rgba(212,160,23,0.45)]", r.checked);
+        label.classList.toggle("border-[#e4e4e7]", !r.checked);
         label.classList.toggle("bg-white", !r.checked);
       });
       };
@@ -1466,8 +1579,8 @@
       const kb = Math.max(1, Math.round(file.size / 1024));
       if (fileStatus) {
         fileStatus.textContent = `ATTACHED: ${file.name} (${kb} KB)`;
-        fileStatus.classList.remove("text-[#475569]");
-        fileStatus.classList.add("text-[#002058]", "font-bold");
+        fileStatus.classList.remove("text-[#52525b]");
+        fileStatus.classList.add("text-[#111114]", "font-bold");
       }
       clearFileBtn?.classList.remove("hidden");
     }
@@ -1489,14 +1602,14 @@
     });
     dropzone?.addEventListener("dragover", (e) => {
       e.preventDefault();
-      dropzone.classList.add("bg-[#e8f1f8]");
+      dropzone.classList.add("bg-[#f0f0ec]");
     });
     dropzone?.addEventListener("dragleave", () => {
-      dropzone.classList.remove("bg-[#e8f1f8]");
+      dropzone.classList.remove("bg-[#f0f0ec]");
     });
     dropzone?.addEventListener("drop", (e) => {
       e.preventDefault();
-      dropzone.classList.remove("bg-[#e8f1f8]");
+      dropzone.classList.remove("bg-[#f0f0ec]");
       if (e.dataTransfer?.files && e.dataTransfer.files[0]) {
         handleFile(e.dataTransfer.files[0]);
       }
@@ -1507,8 +1620,8 @@
       if (fileInput) fileInput.value = "";
       if (fileStatus) {
         fileStatus.textContent = "ACCEPTED FORMATS: .DOC, .DOCX, .PDF • MAX SIZE 10MB";
-        fileStatus.classList.add("text-[#475569]");
-        fileStatus.classList.remove("text-[#002058]", "font-bold");
+        fileStatus.classList.add("text-[#52525b]");
+        fileStatus.classList.remove("text-[#111114]", "font-bold");
       }
       clearFileBtn.classList.add("hidden");
     });
@@ -1558,18 +1671,18 @@
         title: "Abstract Manuscript Submitted",
         subtitle: `REFERENCE ID: ${refId}`,
         bodyHtml: `
-          <div class="bg-[#061b35] border border-[#008b8b]/50 p-4 space-y-2 text-xs">
-            <div><span class="text-[#9ec5e6] font-mono">PRESENTING AUTHOR:</span> <span class="text-white">${escapeHtml(authorTitle)} ${escapeHtml(authorName)} (${escapeHtml(institution)})</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">CONTACT:</span> <span class="text-white">${escapeHtml(authorEmail)}${authorPhone ? ` • ${escapeHtml(authorPhone)}` : ""}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">SYMPOSIUM:</span> <span class="text-white">${escapeHtml(conferenceLabel)}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">TRACK &amp; DELIVERY:</span> <span class="text-white">${escapeHtml(session)} • ${escapeHtml(category)} (${escapeHtml(mode)})</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">MANUSCRIPT TITLE:</span> <span class="text-white">${escapeHtml(paperTitle)}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">FILE ATTACHED:</span> <span class="text-[#008b8b]">${escapeHtml(selectedFile.name)}</span></div>
+          <div class="bg-[#101014] border border-[#d4a017]/50 p-4 space-y-2 text-xs">
+            <div><span class="text-[#d4d4d8] font-mono">PRESENTING AUTHOR:</span> <span class="text-white">${escapeHtml(authorTitle)} ${escapeHtml(authorName)} (${escapeHtml(institution)})</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">CONTACT:</span> <span class="text-white">${escapeHtml(authorEmail)}${authorPhone ? ` • ${escapeHtml(authorPhone)}` : ""}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">SYMPOSIUM:</span> <span class="text-white">${escapeHtml(conferenceLabel)}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">TRACK &amp; DELIVERY:</span> <span class="text-white">${escapeHtml(session)} • ${escapeHtml(category)} (${escapeHtml(mode)})</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">MANUSCRIPT TITLE:</span> <span class="text-white">${escapeHtml(paperTitle)}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">FILE ATTACHED:</span> <span class="text-[#d4a017]">${escapeHtml(selectedFile.name)}</span></div>
           </div>
-          <p class="text-xs text-[#c5d7e8]">A confirmation dossier has been logged for <strong>${escapeHtml(authorEmail)}</strong>. Our Scientific Committee issues virtual peer-review decisions within 5 business days.</p>
-          <div class="pt-4 border-t border-[#163a63] flex flex-wrap justify-between gap-3">
-            <button type="button" onclick="window.print()" class="px-4 py-2 border border-[#163a63] text-[#c5d7e8] hover:border-[#008b8b] font-mono text-xs uppercase">Print Receipt</button>
-            <a href="registration-checkout.html" class="px-5 py-2.5 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">Proceed to Virtual Registration →</a>
+          <p class="text-xs text-[#d4d4d8]">A confirmation dossier has been logged for <strong>${escapeHtml(authorEmail)}</strong>. Our Scientific Committee issues virtual peer-review decisions within 5 business days.</p>
+          <div class="pt-4 border-t border-[#2d2d34] flex flex-wrap justify-between gap-3">
+            <button type="button" onclick="window.print()" class="px-4 py-2 border border-[#2d2d34] text-[#d4d4d8] hover:border-[#d4a017] font-mono text-xs uppercase">Print Receipt</button>
+            <a href="registration-checkout.html" class="px-5 py-2.5 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">Proceed to Virtual Registration →</a>
           </div>
         `
       });
@@ -1636,10 +1749,10 @@
       radios.forEach((r) => {
         const label = r.closest("label");
         if (!label) return;
-        label.classList.toggle("border-[#008b8b]", r.checked);
-        label.classList.toggle("bg-[#008b8b]/[0.07]", r.checked);
-        label.classList.toggle("shadow-[0_6px_22px_-12px_rgba(0,139,139,0.45)]", r.checked);
-        label.classList.toggle("border-[#002058]/10", !r.checked);
+        label.classList.toggle("border-[#d4a017]", r.checked);
+        label.classList.toggle("bg-[#d4a017]/[0.07]", r.checked);
+        label.classList.toggle("shadow-[0_6px_22px_-12px_rgba(212,160,23,0.45)]", r.checked);
+        label.classList.toggle("border-[#111114]/10", !r.checked);
         label.classList.toggle("bg-white", !r.checked);
       });
       };
@@ -1673,7 +1786,7 @@
           `<div class="flex justify-between items-start gap-3">
             <div>
               <span class="font-semibold text-white block">${escapeHtml(regLabel)}</span>
-              <span class="text-xs text-[#c5d7e8]">Quantity: ${passQty} × ${formatMoney(regPrice)}</span>
+              <span class="text-xs text-[#d4d4d8]">Quantity: ${passQty} × ${formatMoney(regPrice)}</span>
             </div>
             <span class="font-mono text-white shrink-0">${formatMoney(passSubtotal)}</span>
           </div>`
@@ -1683,7 +1796,7 @@
           `<div class="flex justify-between items-start gap-3">
             <div>
               <span class="font-semibold text-white block">${escapeHtml(vodLabel)}</span>
-              <span class="text-xs text-[#c5d7e8]">Digital Streaming &amp; VOD Archive</span>
+              <span class="text-xs text-[#d4d4d8]">Digital Streaming &amp; VOD Archive</span>
             </div>
             <span class="font-mono text-white shrink-0">${vodPrice > 0 ? formatMoney(vodPrice) : "Included"}</span>
           </div>`
@@ -1694,7 +1807,7 @@
             `<div class="flex justify-between items-start gap-3">
               <div>
                 <span class="font-semibold text-white block">Additional Team Stream Seats</span>
-                <span class="text-xs text-[#c5d7e8]">Quantity: ${extraSeats} × $149.00</span>
+                <span class="text-xs text-[#d4d4d8]">Quantity: ${extraSeats} × $149.00</span>
               </div>
               <span class="font-mono text-white shrink-0">${formatMoney(seatSubtotal)}</span>
             </div>`
@@ -1703,10 +1816,10 @@
 
         if (discount > 0 && activePromo) {
           rows.push(
-            `<div class="flex justify-between items-start gap-3 text-[#2dd4bf]">
+            `<div class="flex justify-between items-start gap-3 text-[#f5c842]">
               <div>
                 <span class="font-semibold block">Promo (${escapeHtml(activePromo.code)})</span>
-                <span class="text-xs text-[#c5d7e8]">${escapeHtml(activePromo.label)}</span>
+                <span class="text-xs text-[#d4d4d8]">${escapeHtml(activePromo.label)}</span>
               </div>
               <span class="font-mono shrink-0">-${formatMoney(discount)}</span>
             </div>`
@@ -1762,14 +1875,14 @@
       if (!code) {
         activePromo = null;
         promoFeedback.textContent = "Enter an institutional code (e.g., MEDNEX10, EARLY15, ACADEMIC20).";
-        promoFeedback.className = "mt-2 text-xs text-[#c5d7e8]";
+        promoFeedback.className = "mt-2 text-xs text-[#d4d4d8]";
         recalculate();
         return;
       }
       if (PROMOS[code]) {
         activePromo = { code, ...PROMOS[code] };
         promoFeedback.textContent = `Applied ${code}: ${PROMOS[code].label}.`;
-        promoFeedback.className = "mt-2 text-xs text-[#2dd4bf]";
+        promoFeedback.className = "mt-2 text-xs text-[#f5c842]";
         recalculate();
       } else {
         activePromo = null;
@@ -1784,13 +1897,13 @@
       const isCard = mode === "card";
       if (payCardBtn) {
         payCardBtn.className = isCard
-          ? "py-2.5 px-3 bg-[#008b8b]/25 border border-[#2dd4bf] text-white font-label-md text-xs rounded-full text-center transition-all"
-          : "py-2.5 px-3 bg-white/5 border border-white/20 text-[#d4e6f6] font-label-md text-xs rounded-full text-center hover:border-[#2dd4bf]/60 hover:text-white transition-all";
+          ? "py-2.5 px-3 bg-[#d4a017]/25 border border-[#f5c842] text-white font-label-md text-xs rounded-full text-center transition-all"
+          : "py-2.5 px-3 bg-white/5 border border-white/20 text-[#e4e4e7] font-label-md text-xs rounded-full text-center hover:border-[#f5c842]/60 hover:text-white transition-all";
       }
       if (payInvoiceBtn) {
         payInvoiceBtn.className = !isCard
-          ? "py-2.5 px-3 bg-[#008b8b]/25 border border-[#2dd4bf] text-white font-label-md text-xs rounded-full text-center transition-all"
-          : "py-2.5 px-3 bg-white/5 border border-white/20 text-[#d4e6f6] font-label-md text-xs rounded-full text-center hover:border-[#2dd4bf]/60 hover:text-white transition-all";
+          ? "py-2.5 px-3 bg-[#d4a017]/25 border border-[#f5c842] text-white font-label-md text-xs rounded-full text-center transition-all"
+          : "py-2.5 px-3 bg-white/5 border border-white/20 text-[#e4e4e7] font-label-md text-xs rounded-full text-center hover:border-[#f5c842]/60 hover:text-white transition-all";
       }
       payCardPanel?.classList.toggle("hidden", !isCard);
       payInvoicePanel?.classList.toggle("hidden", isCard);
@@ -1842,21 +1955,21 @@
         title: paymentMode === "card" ? "Virtual Registration Confirmed" : "Proforma Bank Invoice Issued",
         subtitle: `ACCESS REFERENCE: ${refId}`,
         bodyHtml: `
-          <div class="bg-[#061b35] border border-[#008b8b]/50 p-4 space-y-2 text-xs">
-            <div><span class="text-[#9ec5e6] font-mono">DELEGATE:</span> <span class="text-white">${escapeHtml(titleVal)} ${escapeHtml(nameVal)} (${escapeHtml(orgVal)})</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">VIRTUAL SYMPOSIUM:</span> <span class="text-white">${escapeHtml(confName)}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">ONLINE PASS:</span> <span class="text-white">${escapeHtml(summary.regLabel)} × ${passQty}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">REPLAY TIER:</span> <span class="text-white">${escapeHtml(summary.vodLabel)}${extraSeats > 0 ? ` (+${extraSeats} extra stream seats)` : ""}</span></div>
-            <div><span class="text-[#9ec5e6] font-mono">SETTLEMENT:</span> <span class="text-white">${paymentMode === "card" ? "Authorized Card Settlement" : "Institutional Wire / Bank Invoice (NET 14 Days)"}</span></div>
-            <div class="pt-2 border-t border-[#163a63] flex justify-between font-mono text-sm">
-              <span class="text-[#c5d7e8]">TOTAL USD</span>
-              <span class="text-[#2dd4bf] font-bold">${escapeHtml(totalFormatted)}</span>
+          <div class="bg-[#101014] border border-[#d4a017]/50 p-4 space-y-2 text-xs">
+            <div><span class="text-[#d4d4d8] font-mono">DELEGATE:</span> <span class="text-white">${escapeHtml(titleVal)} ${escapeHtml(nameVal)} (${escapeHtml(orgVal)})</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">VIRTUAL SYMPOSIUM:</span> <span class="text-white">${escapeHtml(confName)}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">ONLINE PASS:</span> <span class="text-white">${escapeHtml(summary.regLabel)} × ${passQty}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">REPLAY TIER:</span> <span class="text-white">${escapeHtml(summary.vodLabel)}${extraSeats > 0 ? ` (+${extraSeats} extra stream seats)` : ""}</span></div>
+            <div><span class="text-[#d4d4d8] font-mono">SETTLEMENT:</span> <span class="text-white">${paymentMode === "card" ? "Authorized Card Settlement" : "Institutional Wire / Bank Invoice (NET 14 Days)"}</span></div>
+            <div class="pt-2 border-t border-[#2d2d34] flex justify-between font-mono text-sm">
+              <span class="text-[#d4d4d8]">TOTAL USD</span>
+              <span class="text-[#f5c842] font-bold">${escapeHtml(totalFormatted)}</span>
             </div>
           </div>
-          <p class="text-xs text-[#c5d7e8]">Your Virtual Auditorium Portal credentials, calendar invites, and CPD certificate eligibility record have been issued for <strong>${escapeHtml(emailVal)}</strong>.</p>
-          <div class="pt-4 border-t border-[#163a63] flex flex-wrap justify-between gap-3">
-            <button type="button" onclick="window.print()" class="px-4 py-2 border border-[#163a63] text-[#c5d7e8] hover:border-[#008b8b] font-mono text-xs uppercase">Print Receipt</button>
-            <a href="guidelines.html#delegate-guidelines" class="px-5 py-2.5 bg-[#008b8b] text-white rounded-full font-mono text-xs font-bold uppercase tracking-wider">View Delegate Guidelines →</a>
+          <p class="text-xs text-[#d4d4d8]">Your Virtual Auditorium Portal credentials, calendar invites, and CPD certificate eligibility record have been issued for <strong>${escapeHtml(emailVal)}</strong>.</p>
+          <div class="pt-4 border-t border-[#2d2d34] flex flex-wrap justify-between gap-3">
+            <button type="button" onclick="window.print()" class="px-4 py-2 border border-[#2d2d34] text-[#d4d4d8] hover:border-[#d4a017] font-mono text-xs uppercase">Print Receipt</button>
+            <a href="guidelines.html#delegate-guidelines" class="px-5 py-2.5 bg-[#d4a017] text-[#09090b] rounded-full font-mono text-xs font-bold uppercase tracking-wider">View Delegate Guidelines →</a>
           </div>
         `
       });

@@ -1,66 +1,383 @@
-/* MEDNEXCON — Luxury Editorial Design System */
+/* MEDNEXCON — Premium Editorial Typography & Dynamic Island Design System */
 
 :root {
-  --mednex-obsidian: #090b10;
-  --mednex-obsidian-elevated: #11141c;
-  --mednex-ivory: #f7f4ed;
-  --mednex-ivory-card: #ffffff;
-  --mednex-gold: #c6a35d;
-  --mednex-gold-bright: #e7c178;
-  --mednex-border: rgba(198, 163, 93, 0.24);
-  --mednex-font-serif: "Cormorant Garamond", Georgia, serif;
-  --mednex-font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --mednex-font-mono: "IBM Plex Mono", monospace;
+  --mednex-navy: #062147;
+  --mednex-navy-deep: #041734;
+  --mednex-blue: #0066a4;
+  --mednex-teal: #0d8a8a;
+  --mednex-teal-bright: #38d9c0;
+  --mednex-ice: #f4f7fb;
+  --mednex-white: #ffffff;
+  --mednex-ink: #0a203f;
+  --mednex-body: #2c3e52;
+  --mednex-muted: #4b6178;
+  --mednex-line: rgba(6, 33, 71, 0.09);
+  --mednex-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mednex-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mednex-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 108px;
   font-family: var(--mednex-font-sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   overflow-x: hidden;
   font-family: var(--mednex-font-sans);
+  color: var(--mednex-ink);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.62;
 }
 
-/* Luxury typographic refinement */
+/* Crisp Editorial Serif Headings — optical sizing & balanced tracking */
 h1,
 h2,
 h3,
 h4,
 .font-serif {
   font-family: var(--mednex-font-serif);
-  font-feature-settings: "liga" 1, "kern" 1;
+  font-optical-sizing: auto;
+  font-feature-settings: "liga" 1, "kern" 1, "dlig" 0;
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  font-weight: 500;
+}
+
+h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+h3 {
+  letter-spacing: -0.014em;
+  line-height: 1.24;
+  font-weight: 600;
+}
+
+h4 {
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .font-mono {
   font-family: var(--mednex-font-mono);
+  letter-spacing: 0.04em;
 }
 
-/* Editorial Hero Ambient Glow */
+/* ==========================================================================
+   Dynamic Island Floating Header Popup
+   ========================================================================== */
+.mednex-island-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 14px;
+  pointer-events: none;
+  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mednex-island-wrap.is-scrolled {
+  top: 10px;
+}
+
+.mednex-island-bar {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1280px;
+  height: 68px;
+  padding: 0 14px 0 22px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 248, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(6, 33, 71, 0.06),
+    0 0 0 1px rgba(6, 33, 71, 0.07),
+    0 18px 42px -14px rgba(6, 33, 71, 0.28),
+    0 4px 12px -4px rgba(0, 102, 164, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition:
+    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.mednex-island-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 52%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mednex-island-bar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mednex-island-wrap.is-scrolled .mednex-island-bar {
+  max-width: 1120px;
+  height: 58px;
+  padding: 0 10px 0 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(238, 247, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(6, 33, 71, 0.08),
+    0 0 0 1px rgba(6, 33, 71, 0.09),
+    0 22px 50px -14px rgba(6, 33, 71, 0.34),
+    0 6px 16px -6px rgba(0, 102, 164, 0.16);
+}
+
+.mednex-island-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mednex-island-wrap.is-scrolled .mednex-island-logo {
+  height: 38px;
+}
+
+@media (max-width: 639px) {
+  .mednex-island-bar {
+    height: 60px;
+    padding: 0 10px 0 16px;
+  }
+  .mednex-island-logo {
+    height: 38px;
+  }
+}
+
+/* Floating Liquid-Glass Mobile Popup Drawer directly under Dynamic Island */
+.mednex-island-drawer {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 10px;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(241, 248, 255, 0.8) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    0 0 0 1px rgba(6, 33, 71, 0.08),
+    0 26px 64px -16px rgba(6, 33, 71, 0.36);
+  padding: 18px 20px;
+  transform-origin: top center;
+  animation: mednexIslandPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mednexIslandPop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Deep refined medical-navy hero backdrop */
 .mednex-hero-glow {
+  background-color: #062147;
   background-image:
-    radial-gradient(ellipse 75% 60% at 85% 15%, rgba(198, 163, 93, 0.12), transparent 65%),
-    radial-gradient(ellipse 50% 50% at 10% 90%, rgba(231, 193, 120, 0.05), transparent 60%);
+    radial-gradient(ellipse 65% 70% at 88% 15%, rgba(0, 102, 164, 0.38), transparent 62%),
+    radial-gradient(ellipse 50% 60% at 10% 92%, rgba(13, 138, 138, 0.22), transparent 60%),
+    linear-gradient(160deg, #041734 0%, #062147 55%, #072b54 100%);
 }
 
-/* Architectural Card Elevation */
+/* Clean bright light-section backgrounds */
+.mednex-glass-canvas {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(ellipse 46% 42% at 8% 10%, rgba(0, 102, 164, 0.055), transparent 65%),
+    radial-gradient(ellipse 42% 45% at 92% 88%, rgba(13, 138, 138, 0.065), transparent 65%);
+}
+
+.mednex-glass-canvas-alt {
+  background-color: #ffffff;
+}
+
+/* Crisp elevated card on light sections */
 .mednex-card-luxury {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
+  border-radius: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(6, 33, 71, 0.09);
+  box-shadow: 0 8px 28px -16px rgba(6, 33, 71, 0.14);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.26s ease;
 }
 
 .mednex-card-luxury:hover {
-  transform: translateY(-2px);
-  border-color: rgba(198, 163, 93, 0.65);
-  box-shadow: 0 18px 40px -18px rgba(11, 13, 18, 0.22);
+  transform: translateY(-3px);
+  border-color: rgba(13, 138, 138, 0.42);
+  box-shadow: 0 18px 40px -18px rgba(6, 33, 71, 0.2);
 }
 
-/* Custom subtle scrollbars */
+/* Elevated clean white surface for forms, panels & tables */
+.mednex-surface-soft {
+  background-color: #ffffff;
+  border: 1px solid rgba(6, 33, 71, 0.09);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 32px -18px rgba(6, 33, 71, 0.14);
+}
+
+/* True frosted glass — reserved for dark backgrounds & photo overlays */
+.mednex-glass-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 30px -16px rgba(2, 16, 36, 0.45);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.mednex-glass-dark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(56, 217, 192, 0.55);
+}
+
+/* Deep navy frosted panel for Checkout Summary & Modals */
+.mednex-modal-glass {
+  background: linear-gradient(160deg, rgba(6, 33, 71, 0.96), rgba(4, 23, 52, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 60px -20px rgba(2, 16, 36, 0.55);
+}
+
+/* Refined form controls */
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  border-radius: 0.75rem;
+  font-family: var(--mednex-font-sans);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(13, 138, 138, 0.16);
+}
+
+/* Radio option cards */
+.mednex-radio-card {
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mednex-radio-card:hover {
+  box-shadow: 0 8px 22px -14px rgba(6, 33, 71, 0.16);
+}
+
+/* Crisp native dropdown option colors */
+select option {
+  background-color: #ffffff;
+  color: #062147;
+}
+
+.mednex-select-dark {
+  color-scheme: dark;
+}
+
+.mednex-select-dark option {
+  background-color: #062147;
+  color: #ffffff;
+}
+
+/* Natural, authoritative Floating Chatbot Button */
+.mednex-chat-fab {
+  background-color: #062147;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  box-shadow: 0 14px 32px -10px rgba(6, 33, 71, 0.45);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mednex-chat-fab:hover {
+  background-color: #0066a4;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -12px rgba(0, 102, 164, 0.45);
+}
+
+/* Clean, crisp Chatbot Window */
+.mednex-chat-panel {
+  background: #ffffff;
+  border: 1px solid rgba(6, 33, 71, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 28px 70px -18px rgba(6, 33, 71, 0.35);
+}
+
+.mednex-chat-header {
+  background-color: #062147;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar helpers */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -69,26 +386,26 @@ h4,
   scrollbar-width: none;
 }
 
-/* Focus visibility for keyboard accessibility */
+/* Keyboard focus accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #e7c178;
+  outline: 2px solid #0d8a8a;
   outline-offset: 2px;
 }
 
-/* Editorial background image presentation & graceful fallback */
+/* Media frame fallbacks */
 .mednex-media-frame {
-  background-color: #141720;
+  background-color: #071d3a;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .mednex-media-frame-light {
-  background-color: #e6dfd2;
+  background-color: #e4edf5;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -96,35 +413,122 @@ textarea:focus-visible {
 
 /* Modal & Drawer animations */
 @keyframes mednexFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes mednexSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .mednex-modal-backdrop {
-  animation: mednexFadeIn 0.18s ease-out forwards;
+  animation: mednexFadeIn 0.16s ease-out forwards;
 }
 
 .mednex-modal-panel {
-  animation: mednexSlideUp 0.22s ease-out forwards;
+  border-radius: 1.25rem;
+  animation: mednexSlideUp 0.2s ease-out forwards;
 }
 
-.mednex-radio-card {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+.mednex-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Mobile-First Responsive Refinement (360px – 639px)
+   ========================================================================== */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  /* Balanced, readable mobile typography (overrides fixed desktop Tailwind tokens) */
+  h1,
+  .font-headline-xl {
+    font-size: clamp(2rem, 8.8vw, 2.55rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.024em !important;
+  }
+
+  h2,
+  .font-headline-lg {
+    font-size: clamp(1.65rem, 6.8vw, 2rem) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  h3,
+  .font-headline-sm {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .font-body-lg {
+    font-size: 0.96rem !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form field focus */
+  input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Compact, airy Dynamic Island on phones */
+  .mednex-island-wrap {
+    top: 10px;
+    padding: 0 10px;
+  }
+
+  .mednex-island-wrap.is-scrolled {
+    top: 8px;
+  }
+
+  .mednex-island-bar {
+    height: 56px;
+    padding: 0 8px 0 14px;
+  }
+
+  .mednex-island-wrap.is-scrolled .mednex-island-bar {
+    height: 52px;
+    padding: 0 8px 0 14px;
+  }
+
+  .mednex-island-logo {
+    height: 34px;
+  }
+
+  .mednex-island-wrap.is-scrolled .mednex-island-logo {
+    height: 32px;
+  }
+
+  .mednex-island-drawer {
+    padding: 14px 16px;
+    border-radius: 1.5rem;
+  }
+
+  /* Comfortable thumb-friendly card elevation */
+  .mednex-card-luxury {
+    border-radius: 1.125rem;
+  }
+
+  .mednex-surface-soft {
+    border-radius: 1.125rem;
+  }
+
+  /* Compact circular floating chat button on mobile so it never hides content */
+  .mednex-chat-fab {
+    padding: 0.4rem !important;
+    gap: 0 !important;
+  }
+
+  .mednex-chat-panel {
+    border-radius: 1.25rem;
+    max-height: 86vh;
+  }
 }
 
 /* Print optimization for receipts and confirmations */
